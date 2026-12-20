@@ -11,21 +11,21 @@ export default [
     id: 't1-rw1-01', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'easy',
     passage: "Deep-sea anglerfish live in waters so dark that sunlight never reaches them. To hunt in this darkness, many species have evolved a glowing lure that dangles above the mouth and ______ small fish and crustaceans toward it.",
     prompt: WIC,
-    choices: ["repels", "attracts", "ignores", "conceals"], answer: 1,
+    choices: ["repels", "ignores", "conceals", "attracts"], answer: 3,
     explanation: "The lure is a hunting tool, so it must draw prey close; \"attracts\" fits. \"Repels\" would defeat the purpose of hunting, and \"ignores\" and \"conceals\" do not describe what a glowing lure does to prey."
   },
   {
     id: 't1-rw1-02', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'easy',
     passage: "The following text is adapted from a novel.\n\nWhen the storm finally broke, the villagers, who had spent three days shuttered indoors listening to the shutters rattle, ______ into the streets, eager to see what the wind had left standing.",
     prompt: WIC,
-    choices: ["shrank", "retreated", "hesitated", "poured"], answer: 3,
+    choices: ["shrank", "poured", "retreated", "hesitated"], answer: 1,
     explanation: "The villagers are \"eager\" after three days inside, so a word of energetic movement is needed; \"poured\" captures a crowd rushing out. \"Retreated,\" \"shrank,\" and \"hesitated\" all suggest reluctance, which contradicts \"eager.\""
   },
   {
     id: 't1-rw1-03', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'medium',
     passage: "In the workshops of Renaissance Italy, apprentices began as teenagers grinding pigments and sweeping floors. They were rarely allowed to ______ their masters' methods; instead, they spent years faithfully imitating them before developing individual styles.",
     prompt: WIC,
-    choices: ["challenge", "transcribe", "admire", "inherit"], answer: 0,
+    choices: ["transcribe", "challenge", "admire", "inherit"], answer: 1,
     explanation: "\"Instead\" signals a contrast with faithful imitation, so the blank must name the opposite of imitating: \"challenge.\" \"Admire\" is not contrasted by imitating, and \"transcribe\" and \"inherit\" do not set up the contrast."
   },
   {
@@ -33,12 +33,12 @@ export default [
     passage: "Historians of labor often concentrate on strikes, but Dr. Lena Ruiz argues that this emphasis distorts the record. In her study of cotton mills in the early twentieth century, she found that workers more often resisted poor conditions through quieter means, such as slowing their pace or leaving together for rival mills. Strikes, being dramatic and well documented, simply left more evidence behind.",
     prompt: "Which choice best states the main purpose of the text?",
     choices: [
+      "To present a historian's argument that a common focus in labor history gives an incomplete picture",
       "To argue that strikes were ineffective as a means of improving conditions",
       "To describe the daily routines of workers in early twentieth-century mills",
-      "To present a historian's argument that a common focus in labor history gives an incomplete picture",
       "To compare working conditions in cotton mills with those in other industries"
-    ], answer: 2,
-    explanation: "The text introduces a common focus (strikes) and then reports Ruiz's claim that it distorts the record because quieter forms of resistance were more common. Choice A overstates: nothing says strikes were ineffective. Choices B and D describe topics the text does not develop."
+    ], answer: 0,
+    explanation: "The text introduces a common focus (strikes) and then reports Ruiz's claim that it distorts the record because quieter forms of resistance were more common. Choice B overstates: nothing says strikes were ineffective. Choices C and D describe topics the text does not develop."
   },
   {
     id: 't1-rw1-05', type: 'mc', domain: 'Craft and Structure', skill: 'Cross-Text Connections', difficulty: 'medium',
@@ -46,17 +46,17 @@ export default [
     prompt: "Based on the texts, how would Marchetti (Text 2) most likely respond to Adjei's proposal in Text 1?",
     choices: [
       "She would reject the proposal because she does not believe housing near stations is worthwhile.",
-      "She would support the goal but warn that eliminating parking without other measures might reduce the transit ridership the plan depends on.",
       "She would argue that building on station parking lots is more expensive than Adjei claims.",
-      "She would recommend building more parking lots near stations instead of apartments."
-    ], answer: 1,
-    explanation: "Marchetti says housing near stations is valuable, so she accepts the goal, but her findings show that removing parking lowered ridership. Choice A contradicts her agreement, and choices C and D claim things neither text supports."
+      "She would recommend building more parking lots near stations instead of apartments.",
+      "She would support the goal but warn that eliminating parking without other measures might reduce the transit ridership the plan depends on."
+    ], answer: 3,
+    explanation: "Marchetti says housing near stations is valuable, so she accepts the goal, but her findings show that removing parking lowered ridership. Choice A contradicts her agreement, and choices B and C claim things neither text supports."
   },
   {
     id: 't1-rw1-06', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'hard',
     passage: "For decades, linguists assumed that creole languages, which arise when speakers of different languages must communicate with one another, were simplified, makeshift versions of their source languages. Recent research has shown that assumption to be ______: creoles possess grammatical systems as intricate and regular as those of any other language.",
     prompt: WIC,
-    choices: ["defensible", "unremarkable", "unavoidable", "untenable"], answer: 3,
+    choices: ["untenable", "defensible", "unremarkable", "unavoidable"], answer: 0,
     explanation: "The colon introduces evidence that creoles are not simple, so the earlier assumption cannot be maintained: \"untenable.\" \"Defensible\" means the opposite. \"Unremarkable\" and \"unavoidable\" do not describe an assumption refuted by evidence."
   },
   {
@@ -64,12 +64,12 @@ export default [
     passage: "The following text is from an original poem.\n\nThe ferry leaves at six, as it has always done, and the gulls, who keep no schedule, rise ahead of it like a rumor of weather. I stand on the dock's wet planks with a bag too small for what I'm leaving, counting the pilings as though the number might be a kind of ticket.",
     prompt: "Which choice best describes the function of the second sentence in the text as a whole?",
     choices: [
-      "It reveals the speaker's unease by showing an attempt to find comfort in an arbitrary task.",
       "It contrasts the ferry's punctuality with the unpredictability of the gulls.",
       "It introduces a character who is seeing the speaker off at the dock.",
+      "It reveals the speaker's unease by showing an attempt to find comfort in an arbitrary task.",
       "It explains the practical reason the speaker has chosen to leave."
-    ], answer: 0,
-    explanation: "The speaker's too-small bag and counting of pilings \"as though\" the number were a ticket show nervous, almost superstitious comfort-seeking. The ferry and gulls contrast appears in the first sentence (B), and the sentence names no other character (C) or reason for leaving (D)."
+    ], answer: 2,
+    explanation: "The speaker's too-small bag and counting of pilings \"as though\" the number were a ticket show nervous, almost superstitious comfort-seeking. The ferry and gulls contrast appears in the first sentence (A), and the sentence names no other character (B) or reason for leaving (D)."
   },
 
   // ---------- Information and Ideas ----------
@@ -96,23 +96,23 @@ export default [
     prompt: "Which choice most effectively uses data from the table to support Rao's proposal?",
     choices: [
       "The smallest asteroid has the longest rotation period.",
-      "Rotation period increases with diameter, from 2.4 hours for the 5 km asteroid to 16.2 hours for the 90 km asteroid.",
       "Three of the four asteroids rotate in fewer than 10 hours.",
-      "All four asteroids have a rotation period of at least 2 hours."
-    ], answer: 1,
-    explanation: "Rao's proposal links larger size to slower rotation, and choice B shows periods lengthening as diameter grows. Choice A is false. Choices C and D are true but say nothing about the relationship between size and rotation."
+      "All four asteroids have a rotation period of at least 2 hours.",
+      "Rotation period increases with diameter, from 2.4 hours for the 5 km asteroid to 16.2 hours for the 90 km asteroid."
+    ], answer: 3,
+    explanation: "Rao's proposal links larger size to slower rotation, and choice D shows periods lengthening as diameter grows. Choice A is false. Choices B and C are true but say nothing about the relationship between size and rotation."
   },
   {
     id: 't1-rw1-10', type: 'mc', domain: 'Information and Ideas', skill: 'Central Ideas and Details', difficulty: 'medium',
     passage: "Many people picture Renaissance masterpieces as the work of a single genius, but art historian Dara Whitfield notes that most large paintings of the period came out of workshops. A master typically designed the composition and painted the faces, while assistants ground pigments, prepared panels, and filled in drapery and backgrounds. Whitfield suggests that attributing a painting to one name is better read as a sign of the workshop's reputation than as a claim of sole authorship.",
     prompt: "Which choice best states the main idea of the text?",
     choices: [
-      "Attributing Renaissance paintings to individual artists oversimplifies how the works were actually produced in collaborative workshops.",
       "Assistants in Renaissance workshops were generally more skilled than the masters they served.",
+      "Attributing Renaissance paintings to individual artists oversimplifies how the works were actually produced in collaborative workshops.",
       "Most Renaissance paintings were painted entirely by assistants, with masters only approving the results.",
       "Preparing pigments and panels was the most demanding part of making a Renaissance painting."
-    ], answer: 0,
-    explanation: "Whitfield argues that single-name attributions hide the collaborative workshop process. Choice C contradicts the text, which says the master often painted the faces, and B and D introduce claims about skill and difficulty that the text never makes."
+    ], answer: 1,
+    explanation: "Whitfield argues that single-name attributions hide the collaborative workshop process. Choice C contradicts the text, which says the master often painted the faces, and A and D introduce claims about skill and difficulty that the text never makes."
   },
   {
     id: 't1-rw1-11', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence (Quantitative)', difficulty: 'medium',
@@ -125,10 +125,10 @@ export default [
     choices: [
       "Ridgeview has the highest share of bicycle commuters, at 22%.",
       "No neighborhood has more than 25% of its residents commuting by bicycle.",
-      "Eastgate and Millbrook have bicycle commuting shares of 9% and 15%, respectively.",
-      "The share of residents biking to work rises with lane length, from 4% where there are no protected lanes to 22% where there are 8 km."
-    ], answer: 3,
-    explanation: "Delgado's hypothesis connects lane length to bicycle commuting, and only choice D reports both variables and shows the share rising as lanes lengthen. Choices A, B, and C cite accurate figures but do not link them to the length of the lanes."
+      "The share of residents biking to work rises with lane length, from 4% where there are no protected lanes to 22% where there are 8 km.",
+      "Eastgate and Millbrook have bicycle commuting shares of 9% and 15%, respectively."
+    ], answer: 2,
+    explanation: "Delgado's hypothesis connects lane length to bicycle commuting, and only choice C reports both variables and shows the share rising as lanes lengthen. Choices A, B, and D cite accurate figures but do not link them to the length of the lanes."
   },
   {
     id: 't1-rw1-12', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence (Textual)', difficulty: 'medium',
@@ -137,10 +137,10 @@ export default [
     choices: [
       "Many petitions for shorter hours cited exhaustion and illness as workers' main complaints.",
       "Employers who shortened the workday generally saw their factories' output remain steady.",
-      "Workers' petitions from the period frequently asked for evening hours free for study and lectures.",
-      "Newspapers of the period ran many articles about factory safety."
-    ], answer: 2,
-    explanation: "Abernathy claims that education was a motive comparable to health. Petitions asking for free evenings for study provide direct evidence of the educational motive. Choice A supports only the health motive, and B and D do not address workers' motives for education."
+      "Newspapers of the period ran many articles about factory safety.",
+      "Workers' petitions from the period frequently asked for evening hours free for study and lectures."
+    ], answer: 3,
+    explanation: "Abernathy claims that education was a motive comparable to health. Petitions asking for free evenings for study provide direct evidence of the educational motive. Choice A supports only the health motive, and B and C do not address workers' motives for education."
   },
   {
     id: 't1-rw1-13', type: 'mc', domain: 'Information and Ideas', skill: 'Inferences', difficulty: 'hard',
@@ -148,11 +148,11 @@ export default [
     prompt: INF,
     choices: [
       "vocabulary adjusts to a listener more readily than pronunciation does.",
-      "pronunciation adjusts to a listener more readily than vocabulary does.",
       "neither pronunciation nor vocabulary is affected by who is listening.",
+      "pronunciation adjusts to a listener more readily than vocabulary does.",
       "listeners notice differences in vocabulary more than differences in pronunciation."
-    ], answer: 1,
-    explanation: "Pronunciation changed with the listener while word choice stayed constant, so pronunciation is the more adaptable feature. Choice A reverses this, C ignores the pronunciation shifts, and D concerns listeners' perceptions, which the study did not measure."
+    ], answer: 2,
+    explanation: "Pronunciation changed with the listener while word choice stayed constant, so pronunciation is the more adaptable feature. Choice A reverses this, B ignores the pronunciation shifts, and D concerns listeners' perceptions, which the study did not measure."
   },
   {
     id: 't1-rw1-14', type: 'mc', domain: 'Information and Ideas', skill: 'Inferences', difficulty: 'hard',
@@ -172,15 +172,15 @@ export default [
     id: 't1-rw1-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
     passage: "Before leaving for the hike, Maya checked her pack one last time. She had packed three essential items ______ a map, a flashlight, and a water bottle.",
     prompt: STD,
-    choices: ["items,", "items;", "items", "items:"], answer: 3,
+    choices: ["items,", "items;", "items:", "items"], answer: 2,
     explanation: "A colon can follow a complete sentence to introduce a list. A comma or semicolon would be incorrect, and with no punctuation the list is not properly introduced."
   },
   {
     id: 't1-rw1-16', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
     passage: "The harbor district was once the center of the city's shipping industry ______ today it is better known for its restaurants, galleries, and weekend markets.",
     prompt: STD,
-    choices: ["industry, today it is", "industry today it is", "industry, but today it is", "industry but, today it is"], answer: 2,
-    explanation: "Two independent clauses joined by \"but\" need a comma before the conjunction. Choice A is a comma splice, B is a run-on, and D places the comma in the wrong spot."
+    choices: ["industry, today it is", "industry, but today it is", "industry today it is", "industry but, today it is"], answer: 1,
+    explanation: "Two independent clauses joined by \"but\" need a comma before the conjunction. Choice A is a comma splice, C is a run-on, and D places the comma in the wrong spot."
   },
   {
     id: 't1-rw1-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Form, Structure, and Sense', difficulty: 'easy',
@@ -219,8 +219,8 @@ export default [
     id: 't1-rw1-21', type: 'mc', domain: 'Standard English Conventions', skill: 'Form, Structure, and Sense', difficulty: 'hard',
     passage: "The telescope team has not yet published its full analysis. Among the discoveries it has reported ______ evidence that the star's brightness dips at regular intervals, as though something were passing in front of it.",
     prompt: STD,
-    choices: ["are", "is", "were", "have been"], answer: 1,
-    explanation: "In this inverted sentence the subject, \"evidence,\" follows the verb and is singular, so \"is\" is correct. The plural noun \"discoveries\" in the introductory phrase tempts the plural verbs in A, C, and D."
+    choices: ["are", "were", "is", "have been"], answer: 2,
+    explanation: "In this inverted sentence the subject, \"evidence,\" follows the verb and is singular, so \"is\" is correct. The plural noun \"discoveries\" in the introductory phrase tempts the plural verbs in A, B, and D."
   },
 
   // ---------- Expression of Ideas ----------
@@ -228,7 +228,7 @@ export default [
     id: 't1-rw1-22', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'easy',
     passage: "Mercury orbits closer to the Sun than any other planet in the solar system. ______ Venus, not Mercury, is the hottest planet, because its thick atmosphere of carbon dioxide traps heat.",
     prompt: TRANS,
-    choices: ["Nevertheless,", "For example,", "Similarly,", "Therefore,"], answer: 0,
+    choices: ["For example,", "Nevertheless,", "Similarly,", "Therefore,"], answer: 1,
     explanation: "The second sentence runs against what the first leads us to expect (the closest planet is the hottest), so a contrast transition is needed. The other choices signal an example, a similarity, or a result."
   },
   {
@@ -236,18 +236,18 @@ export default [
     passage: "While researching a topic, a student has taken the following notes:\n• In the early 1800s, factory workers commonly worked twelve to sixteen hours a day.\n• Labor unions organized strikes and parades to demand shorter hours.\n• Many workers wanted time for family, rest, and education.\n• During the twentieth century, the eight-hour workday became standard in many countries.",
     prompt: "The student wants to emphasize how the length of the typical workday changed over time. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
     choices: [
+      "Factory workers who commonly worked twelve to sixteen hours a day in the early 1800s saw the eight-hour workday become standard in many countries during the twentieth century.",
       "Labor unions organized strikes and parades to demand shorter hours.",
       "Many workers wanted time for family, rest, and education.",
-      "Unions and workers hoped for time for family, rest, and education.",
-      "Factory workers who commonly worked twelve to sixteen hours a day in the early 1800s saw the eight-hour workday become standard in many countries during the twentieth century."
-    ], answer: 3,
-    explanation: "Only choice D places the early and later workday lengths side by side, showing the change over time. Choices A, B, and C focus on how or why workers sought change rather than on the change itself."
+      "Unions and workers hoped for time for family, rest, and education."
+    ], answer: 0,
+    explanation: "Only choice A places the early and later workday lengths side by side, showing the change over time. Choices B, C, and D focus on how or why workers sought change rather than on the change itself."
   },
   {
     id: 't1-rw1-24', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'medium',
     passage: "Ultramarine, a deep blue pigment made from ground lapis lazuli, was among the most expensive materials a Renaissance painter could buy. ______ patrons' contracts often specified exactly how much of it the artist could use, and where.",
     prompt: TRANS,
-    choices: ["In contrast,", "Likewise,", "Consequently,", "Regardless,"], answer: 2,
+    choices: ["In contrast,", "Consequently,", "Likewise,", "Regardless,"], answer: 1,
     explanation: "The high cost of ultramarine explains why contracts limited its use, so a cause-and-effect transition fits. \"In contrast,\" \"Likewise,\" and \"Regardless,\" do not express that relationship."
   },
   {
@@ -262,12 +262,12 @@ export default [
     passage: "While researching a topic, a student has taken the following notes:\n• Kalmish is a language spoken by fewer than 2,000 people in northern mountain valleys.\n• Linguist Petra Holm recorded about 300 hours of Kalmish speech.\n• Kalmish has 14 verb endings that show whether the speaker personally witnessed an event.\n• Marking how a speaker knows something is rare among European languages.\n• Holm's recordings are now stored in a public archive.",
     prompt: "The student wants to explain a grammatical feature that makes Kalmish notable to linguists. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
     choices: [
-      "Linguist Petra Holm recorded about 300 hours of Kalmish speech, which is now stored in a public archive.",
       "Kalmish verbs have endings that show whether the speaker personally witnessed an event, a feature that is rare among European languages.",
+      "Linguist Petra Holm recorded about 300 hours of Kalmish speech, which is now stored in a public archive.",
       "Kalmish is spoken by fewer than 2,000 people in mountain valleys, where Holm recorded 300 hours of speech.",
       "Kalmish has 14 verb endings, which is a large number for a language spoken by so few people."
-    ], answer: 1,
-    explanation: "Choice B names the grammatical feature, explains what it does, and says why it stands out. Choices A and C describe where and how the language was documented, and D gives the number of endings without saying what they do or why that is notable."
+    ], answer: 0,
+    explanation: "Choice A names the grammatical feature, explains what it does, and says why it stands out. Choices B and C describe where and how the language was documented, and D gives the number of endings without saying what they do or why that is notable."
   },
   {
     id: 't1-rw1-27', type: 'mc', domain: 'Expression of Ideas', skill: 'Rhetorical Synthesis', difficulty: 'hard',

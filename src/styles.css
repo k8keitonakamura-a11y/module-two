@@ -131,7 +131,7 @@ p { margin: 0 0 0.75em; }
 .flag.on { color: var(--flag); font-weight: 600; }
 .flag.on svg { fill: var(--flag); }
 .cross-toggle { margin-left: auto; border-color: var(--graphite); text-decoration: none; }
-.cross-toggle.on { background: var(--ink); color: var(--paper); }
+.btn.cross-toggle.on, .btn.cross-toggle.on:hover { background: var(--ink); color: var(--paper); }
 .prompt { margin-bottom: 1.25rem; }
 
 /* Answer choices: the bubble sheet */

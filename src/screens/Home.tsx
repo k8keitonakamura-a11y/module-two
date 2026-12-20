@@ -53,7 +53,7 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
                 <div>
                   <h3>{t.title}</h3>
                   <p className="small">
-                    98 questions, about 2 hours 24 minutes with the break.
+                    {t.modules.rw1.length + t.modules.rw2e.length + t.modules.m1.length + t.modules.m2e.length} questions, about 2 hours 24 minutes with the break.
                     {best && ` Last score: ${best.results.total.low}–${best.results.total.high}.`}
                   </p>
                 </div>

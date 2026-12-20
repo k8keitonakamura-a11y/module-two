@@ -6,7 +6,7 @@ export default [
     id: 't1-rw2h-01', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'easy',
     passage: "Although the black-capped chickadee weighs less than half an ounce, it survives subzero winter nights by lowering its body temperature by as much as 12 degrees Celsius. This ______ strategy conserves energy that the bird would otherwise burn to stay warm through the long night.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["unpredictable", "economical", "decorative", "hazardous"], answer: 1,
+    choices: ["unpredictable", "decorative", "economical", "hazardous"], answer: 2,
     explanation: "The passage says the strategy conserves energy, so \"economical\" (saving resources) is the precise fit. \"Hazardous\" is tempting because of the subzero setting, but nothing in the text suggests the strategy is dangerous."
   },
   {
@@ -20,7 +20,7 @@ export default [
     id: 't1-rw2h-03', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'medium',
     passage: "Political philosopher Ines Varga argues that most citizens never explicitly agree to be governed. Their consent is instead ______, she claims, inferred from the fact that they remain in the country, obey its laws, and use its public services.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["tacit", "reluctant", "unanimous", "arbitrary"], answer: 0,
+    choices: ["reluctant", "unanimous", "tacit", "arbitrary"], answer: 2,
     explanation: "Consent that is inferred from behavior rather than stated outright is tacit. \"Reluctant\" describes an attitude the passage never mentions, and \"unanimous\" would mean everyone agrees, which is not the point."
   },
   {
@@ -36,11 +36,11 @@ export default [
     prompt: "Which choice best describes the function of Marguerite's final line (\"He had us\") in the text?",
     choices: [
       "It reveals that Marguerite resents the way her father neglected the family.",
-      "It counters Tobias's claim by suggesting that their father was accountable to his family.",
       "It concedes that the shop's finances were riskier than Tobias suggests.",
-      "It introduces a new conflict about whether the shop should be closed."
-    ], answer: 1,
-    explanation: "Tobias says their father answered to no one; Marguerite replies that he answered to his children, directly rebutting the claim. Nothing in the exchange expresses resentment of the father (choice A) or mentions closing the shop (choice D)."
+      "It introduces a new conflict about whether the shop should be closed.",
+      "It counters Tobias's claim by suggesting that their father was accountable to his family."
+    ], answer: 3,
+    explanation: "Tobias says their father answered to no one; Marguerite replies that he answered to his children, directly rebutting the claim. Nothing in the exchange expresses resentment of the father (choice A) or mentions closing the shop (choice C)."
   },
   {
     id: 't1-rw2h-06', type: 'mc', domain: 'Craft and Structure', skill: 'Text Structure and Purpose', difficulty: 'hard',
@@ -59,12 +59,12 @@ export default [
     passage: "Text 1\nArchaeologist Priya Nair contends that the dense cluster of discarded shell fragments at the Harrow Point site shows that its inhabitants lived there year-round. Shellfish harvested in different seasons leave distinct growth-ring patterns, and the fragments display rings from all four seasons, which, she reasons, means the settlement was occupied permanently.\n\nText 2\nArchaeologist Tomas Berg accepts Nair's ring analysis but doubts her conclusion. The shells all come from a single midden that built up over several centuries, he notes, and a group returning briefly each season for generations would leave exactly the same pattern.",
     prompt: "Based on the texts, how would Berg most likely characterize Nair's conclusion about Harrow Point?",
     choices: [
+      "As compatible with the evidence but not uniquely supported by it",
       "As invalid because the method she used to determine the season of harvest is unreliable",
       "As unsupported because the shells she analyzed came from a different site",
-      "As supported by the evidence only if the midden accumulated within a single season",
-      "As compatible with the evidence but not uniquely supported by it"
-    ], answer: 3,
-    explanation: "Berg accepts Nair's ring analysis but argues that seasonal visits repeated over generations would produce the same pattern, so her conclusion is possible but not the only explanation. Choice A is wrong because Berg accepts her method, and choice B has no basis in either text."
+      "As supported by the evidence only if the midden accumulated within a single season"
+    ], answer: 0,
+    explanation: "Berg accepts Nair's ring analysis but argues that seasonal visits repeated over generations would produce the same pattern, so her conclusion is possible but not the only explanation. Choice B is wrong because Berg accepts her method, and choice C has no basis in either text."
   },
 
   // ---------- Information and Ideas ----------
@@ -75,9 +75,9 @@ export default [
     choices: [
       "Okafor's imaging studies have shown that the cerebellum plays little role in coordinating movement.",
       "The cerebellum is primarily a cognitive structure whose functions are now well characterized.",
-      "New evidence challenges the view that the cerebellum is solely a motor structure, though how it contributes to cognition remains unclear.",
-      "Volunteers in imaging studies perform language tasks more accurately when the cerebellum is active."
-    ], answer: 2,
+      "Volunteers in imaging studies perform language tasks more accurately when the cerebellum is active.",
+      "New evidence challenges the view that the cerebellum is solely a motor structure, though how it contributes to cognition remains unclear."
+    ], answer: 3,
     explanation: "The text reports activity during non-motor tasks, which questions the older view, while stressing that the cognitive role is poorly understood. Choice B overstates the case by calling the functions well characterized, and choice A claims a minor motor role that the text never supports."
   },
   {
@@ -85,12 +85,12 @@ export default [
     passage: "Political philosopher Adaeze Brandt argues that the familiar contrast between negative liberty (freedom from interference) and positive liberty (freedom to pursue one's goals) hides a dependency. Whether an act counts as interference at all, she notes, is settled by institutions: a fence is a barrier to trespassers only because a legal order defines who owns the land. Negative liberty, Brandt concludes, is therefore not the minimal, pre-political condition its defenders often claim but is itself a product of collective arrangements.",
     prompt: "Which choice best states the central idea of the text?",
     choices: [
-      "Brandt contends that negative liberty, often portrayed as independent of political structures, in fact depends on them.",
       "Brandt argues that societies should give positive liberty priority over negative liberty.",
       "Brandt claims that property rights illegitimately restrict the freedom of those who do not own land.",
+      "Brandt contends that negative liberty, often portrayed as independent of political structures, in fact depends on them.",
       "Brandt holds that the distinction between negative and positive liberty is too vague to be of any theoretical use."
-    ], answer: 0,
-    explanation: "Brandt's conclusion is that negative liberty relies on institutions that define interference, so it is not pre-political. Choice D goes too far: she says the contrast hides a dependency, not that it is useless, and she never recommends prioritizing positive liberty (choice B)."
+    ], answer: 2,
+    explanation: "Brandt's conclusion is that negative liberty relies on institutions that define interference, so it is not pre-political. Choice D goes too far: she says the contrast hides a dependency, not that it is useless, and she never recommends prioritizing positive liberty (choice A)."
   },
   {
     id: 't1-rw2h-10', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence', difficulty: 'medium',
@@ -102,12 +102,12 @@ export default [
     },
     prompt: "Which choice best describes data from the table that support Whitlock's hypothesis?",
     choices: [
+      "In high-predator years, low nests (62%) were preyed upon about twice as often as high nests (31%), while in low-predator years the two rates were close (18% and 16%).",
       "Low nests were preyed upon far more often in high-predator years (62%) than in low-predator years (18%).",
       "High nests were preyed upon at rates of 31% in high-predator years and 16% in low-predator years.",
-      "In low-predator years, low nests (18%) were preyed upon more often than high nests (16%).",
-      "In high-predator years, low nests (62%) were preyed upon about twice as often as high nests (31%), while in low-predator years the two rates were close (18% and 16%)."
-    ], answer: 3,
-    explanation: "The hypothesis has two parts: height matters, but only when predators are abundant. Choice D shows a large height gap in high-predator years and almost none in low-predator years. Choices A and B compare year types, which would be consistent with predators mattering generally and say nothing about nest height."
+      "In low-predator years, low nests (18%) were preyed upon more often than high nests (16%)."
+    ], answer: 0,
+    explanation: "The hypothesis has two parts: height matters, but only when predators are abundant. Choice A shows a large height gap in high-predator years and almost none in low-predator years. Choices B and C compare year types, which would be consistent with predators mattering generally and say nothing about nest height."
   },
   {
     id: 't1-rw2h-11', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence', difficulty: 'hard',
@@ -142,12 +142,12 @@ export default [
     passage: "Materials scientist Yusuf Karimi's team found that adding 2 percent graphene by weight to a polymer raised its tensile strength by 40 percent, but adding 8 percent lowered the strength below that of the unmodified polymer. The team attributes the drop to graphene sheets clumping into aggregates that act as weak points. This suggests that the strengthening effect of graphene depends not simply on how much is added but on ______",
     prompt: "Which choice most logically completes the text?",
     choices: [
-      "how evenly the graphene is distributed within the polymer.",
       "whether the polymer is heated before the graphene is added.",
       "keeping the graphene concentration at or below 2 percent.",
-      "how strong the unmodified polymer was to begin with."
-    ], answer: 0,
-    explanation: "Clumping is blamed for the weakening, so the benefit must depend on how well the sheets are dispersed. Choice C is too specific: the team tested only 2 and 8 percent, so nothing shows that concentrations between them fail."
+      "how strong the unmodified polymer was to begin with.",
+      "how evenly the graphene is distributed within the polymer."
+    ], answer: 3,
+    explanation: "Clumping is blamed for the weakening, so the benefit must depend on how well the sheets are dispersed. Choice B is too specific: the team tested only 2 and 8 percent, so nothing shows that concentrations between them fail."
   },
   {
     id: 't1-rw2h-14', type: 'mc', domain: 'Information and Ideas', skill: 'Inferences', difficulty: 'hard',
@@ -167,8 +167,8 @@ export default [
     id: 't1-rw2h-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
     passage: "The Arctic tern's annual migration is ______ roughly 70,000 kilometers each year, flying from Arctic breeding grounds to Antarctic waters and back.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["extraordinary, the bird travels", "extraordinary the bird travels", "extraordinary; the bird, travels", "extraordinary: the bird travels"], answer: 3,
-    explanation: "A colon can follow a complete independent clause to introduce an explanation, which is how the second clause functions here. Choice A is a comma splice, choice B is a run-on, and choice C misplaces a comma between the subject and the verb."
+    choices: ["extraordinary: the bird travels", "extraordinary, the bird travels", "extraordinary the bird travels", "extraordinary; the bird, travels"], answer: 0,
+    explanation: "A colon can follow a complete independent clause to introduce an explanation, which is how the second clause functions here. Choice B is a comma splice, choice C is a run-on, and choice D misplaces a comma between the subject and the verb."
   },
   {
     id: 't1-rw2h-16', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'medium',
@@ -181,22 +181,22 @@ export default [
     id: 't1-rw2h-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
     passage: "The commission's members—two economists, a retired general, and a former judge ______ the proposal after only a single day of deliberation.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["judge—rejected", "judge, rejected", "judge; rejected", "judge: rejected"], answer: 0,
+    choices: ["judge, rejected", "judge—rejected", "judge; rejected", "judge: rejected"], answer: 1,
     explanation: "The dash after \"members\" opens an interrupting phrase, so a closing dash is needed to mark where it ends; the commas inside the list make a dash the clearest closing mark. A single comma, semicolon, or colon leaves the opening dash unpaired and separates the subject from its verb."
   },
   {
     id: 't1-rw2h-18', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
     passage: "The first ice core drilled by the expedition contained no trace of the volcanic ash layer ______ held ash in a concentration well above what the team had predicted.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: [", the second core, however,", "; the second core, however,", " the second core, however,", ": the second core, however,"], answer: 1,
-    explanation: "Two complete, closely related clauses can be joined by a semicolon. Choice A is a comma splice and choice C a run-on. A colon (choice D) would require the second clause to explain or illustrate the first, but here it contrasts with it."
+    choices: ["; the second core, however,", ", the second core, however,", " the second core, however,", ": the second core, however,"], answer: 0,
+    explanation: "Two complete, closely related clauses can be joined by a semicolon. Choice B is a comma splice and choice C a run-on. A colon (choice D) would require the second clause to explain or illustrate the first, but here it contrasts with it."
   },
   {
     id: 't1-rw2h-19', type: 'mc', domain: 'Standard English Conventions', skill: 'Form, Structure, and Sense', difficulty: 'medium',
     passage: "The collection of tools recovered from the three burial chambers, along with several decorated ceramic vessels, ______ now on display in the regional museum.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["are", "have been", "were", "is"], answer: 3,
-    explanation: "The subject is the singular noun \"collection\"; the phrase \"along with several decorated ceramic vessels\" does not make it plural. Choices A, B, and C are plural verbs, and \"were\" also conflicts with the present-time word \"now.\""
+    choices: ["are", "is", "have been", "were"], answer: 1,
+    explanation: "The subject is the singular noun \"collection\"; the phrase \"along with several decorated ceramic vessels\" does not make it plural. Choices A, C, and D are plural verbs, and \"were\" also conflicts with the present-time word \"now.\""
   },
   {
     id: 't1-rw2h-20', type: 'mc', domain: 'Standard English Conventions', skill: 'Form, Structure, and Sense', difficulty: 'hard',
@@ -205,16 +205,16 @@ export default [
     choices: [
       "the rapid thinning of the Orrin Shelf surprised glaciologist Rune Halvorsen.",
       "it was the rapid thinning of the Orrin Shelf that surprised glaciologist Rune Halvorsen.",
-      "glaciologist Rune Halvorsen was surprised by the rapid thinning of the Orrin Shelf.",
-      "the surprise of glaciologist Rune Halvorsen was the rapid thinning of the Orrin Shelf."
-    ], answer: 2,
-    explanation: "The opening phrase must modify the person who did the measuring, so the glaciologist must be the subject of the main clause. In choices A, B, and D, the phrase would illogically describe the thinning, \"it,\" or the surprise."
+      "the surprise of glaciologist Rune Halvorsen was the rapid thinning of the Orrin Shelf.",
+      "glaciologist Rune Halvorsen was surprised by the rapid thinning of the Orrin Shelf."
+    ], answer: 3,
+    explanation: "The opening phrase must modify the person who did the measuring, so the glaciologist must be the subject of the main clause. In choices A, B, and C, the phrase would illogically describe the thinning, \"it,\" or the surprise."
   },
   {
     id: 't1-rw2h-21', type: 'mc', domain: 'Standard English Conventions', skill: 'Form, Structure, and Sense', difficulty: 'hard',
     passage: "Among the surviving fragments of the philosopher's lost treatise ______ a single page of marginal notes in which she anticipates her critics' strongest objections.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["is", "are", "have been", "being"], answer: 0,
+    choices: ["are", "have been", "is", "being"], answer: 2,
     explanation: "In this inverted sentence the subject follows the verb: the subject is \"page,\" which is singular, so \"is\" is correct. The plural noun \"notes\" is part of a modifying phrase, which is why \"are\" is tempting, and \"being\" would leave the sentence without a finite verb."
   },
 
@@ -230,14 +230,14 @@ export default [
     id: 't1-rw2h-23', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'medium',
     passage: "Adding a small amount of graphene to a polymer can make it much stronger, but adding too much causes the graphene to clump and weaken the material. ______ manufacturers must identify the concentration at which strength peaks before they begin large-scale production.",
     prompt: "Which choice completes the text with the most logical transition?",
-    choices: ["Instead,", "Even so,", "Similarly,", "Accordingly,"], answer: 3,
+    choices: ["Instead,", "Accordingly,", "Even so,", "Similarly,"], answer: 1,
     explanation: "The need to find the optimal concentration follows from the fact that both too little and too much graphene cause problems, so a result transition such as \"Accordingly\" fits. \"Instead\" and \"Even so\" signal contrast, which the sentence does not express."
   },
   {
     id: 't1-rw2h-24', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'hard',
     passage: "Neuroscientists once believed that adult brains could not generate new neurons. Studies of the hippocampus have complicated this picture, showing that new cells appear throughout life in at least some species. ______ whether adult humans do the same remains disputed, since the methods used in animals cannot be applied directly to human tissue.",
     prompt: "Which choice completes the text with the most logical transition?",
-    choices: ["In turn,", "Likewise,", "Still,", "Specifically,"], answer: 2,
+    choices: ["Still,", "In turn,", "Likewise,", "Specifically,"], answer: 0,
     explanation: "The first two sentences move toward the idea that adult neurogenesis occurs, while the third qualifies that by saying the human case is unresolved. \"Still\" marks that qualification; \"Likewise\" and \"Specifically\" imply continuation or elaboration instead."
   },
   {
@@ -258,11 +258,11 @@ export default [
     prompt: "The student wants to present the material's main strength along with its main limitation. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
     choices: [
       "Damaged samples of the self-healing polymer recovered up to 75 percent of their original strength, and no heating or other outside intervention was needed.",
-      "Although the polymer can recover up to 75 percent of its original strength without outside intervention, it heals reliably only once at a given spot because the embedded catalyst is used up in the first repair.",
       "When a crack ruptures nearby capsules, the liquid monomer flows into the gap and hardens on contact with an embedded catalyst, a process that the engineers designed for the polymer.",
-      "Because the polymer heals without outside intervention, a second crack at the same spot recovers up to 75 percent of the original strength."
-    ], answer: 1,
-    explanation: "Choice B pairs the strength (substantial recovery without intervention) with the limitation (one reliable repair per spot, because the catalyst is consumed). Choices A and C give only strengths or mechanism, and choice D contradicts the notes by saying a second crack at the same spot heals."
+      "Because the polymer heals without outside intervention, a second crack at the same spot recovers up to 75 percent of the original strength.",
+      "Although the polymer can recover up to 75 percent of its original strength without outside intervention, it heals reliably only once at a given spot because the embedded catalyst is used up in the first repair."
+    ], answer: 3,
+    explanation: "Choice D pairs the strength (substantial recovery without intervention) with the limitation (one reliable repair per spot, because the catalyst is consumed). Choices A and B give only strengths or mechanism, and choice C contradicts the notes by saying a second crack at the same spot heals."
   },
   {
     id: 't1-rw2h-27', type: 'mc', domain: 'Expression of Ideas', skill: 'Rhetorical Synthesis', difficulty: 'hard',
@@ -270,10 +270,10 @@ export default [
     prompt: "The student wants to explain why the dagger is significant while acknowledging that its journey to the site is uncertain. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
     choices: [
       "A copper dagger from a burial mound at Veld Hollow was made from ore 800 kilometers away, proving that the people of the region engaged in long-distance trade.",
+      "Chemical analysis shows that the copper in a dagger from the Veld Hollow burial mound came from deposits roughly 800 kilometers away, but whether it arrived through trade or with migrants is still debated.",
       "Archaeologist Anita Sorel's team found a copper dagger among the grave goods of a burial mound at Veld Hollow that is about 4,000 years old.",
-      "Because no copper sources lie within 300 kilometers of Veld Hollow, the dagger found in its burial mound must have come from somewhere else.",
-      "Chemical analysis shows that the copper in a dagger from the Veld Hollow burial mound came from deposits roughly 800 kilometers away, but whether it arrived through trade or with migrants is still debated."
-    ], answer: 3,
-    explanation: "Choice D gives the finding that makes the dagger significant (a distant ore source) and notes the unresolved question of how it arrived. Choice A overstates the evidence by saying it proves trade, choice B omits the significance, and choice C omits the debate."
+      "Because no copper sources lie within 300 kilometers of Veld Hollow, the dagger found in its burial mound must have come from somewhere else."
+    ], answer: 1,
+    explanation: "Choice B gives the finding that makes the dagger significant (a distant ore source) and notes the unresolved question of how it arrived. Choice A overstates the evidence by saying it proves trade, choice C omits the significance, and choice D omits the debate."
   },
 ] satisfies Question[]

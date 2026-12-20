@@ -6,14 +6,14 @@ export default [
     id: 't2-rw2h-01', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'easy',
     passage: "Mycologists often compare a mushroom to the apple on a tree: it is only the fruit of a much larger organism. The mushrooms that appear on a forest floor are merely the ______ part of a fungus, most of which consists of a vast web of fine threads hidden in the soil.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["oldest", "visible", "toxic", "rarest"], answer: 1,
+    choices: ["visible", "oldest", "toxic", "rarest"], answer: 0,
     explanation: "The passage says most of the fungus is hidden in the soil, so the mushroom is only the part that can be seen. Nothing in the text concerns age, toxicity, or rarity."
   },
   {
     id: 't2-rw2h-02', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'medium',
     passage: "A thin film of oil on water shimmers with color even though the oil itself is colorless. Physicist Lena Voss explains that light reflecting from the film's top surface and light reflecting from its bottom surface ______ one another, reinforcing some wavelengths and cancelling others.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["interfere with", "absorb", "refract", "outshine"], answer: 0,
+    choices: ["absorb", "refract", "interfere with", "outshine"], answer: 2,
     explanation: "Waves that reinforce or cancel one another are said to interfere, which is exactly the process described. \"Refract\" refers to bending at a boundary, and \"absorb\" and \"outshine\" do not describe two waves combining."
   },
   {
@@ -32,14 +32,14 @@ export default [
     id: 't2-rw2h-04', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'hard',
     passage: "Economist Hana Brekke's model of consumer fairness judgments is notably ______: it accounts for the pricing anomaly using a single assumption about how buyers judge a seller's markup, whereas earlier explanations required a separate hypothesis for each market.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["provisional", "equivocal", "idiosyncratic", "parsimonious"], answer: 3,
+    choices: ["parsimonious", "provisional", "equivocal", "idiosyncratic"], answer: 0,
     explanation: "A model that explains a phenomenon with the fewest assumptions is parsimonious. \"Provisional\" (temporary) and \"equivocal\" (ambiguous) are not supported by the contrast with the earlier explanations, and \"idiosyncratic\" (peculiar) misses the point about economy of assumptions."
   },
   {
     id: 't2-rw2h-05', type: 'mc', domain: 'Craft and Structure', skill: 'Words in Context', difficulty: 'hard',
     passage: "Anthropologist Wei Lindqvist observes that the village's gift exchange is only ______ an act of generosity: each present creates an obligation that the recipient is expected to repay, at comparable value, within the year.",
     prompt: "Which choice completes the text with the most logical and precise word or phrase?",
-    choices: ["ostensibly", "incidentally", "habitually", "conspicuously"], answer: 0,
+    choices: ["incidentally", "habitually", "ostensibly", "conspicuously"], answer: 2,
     explanation: "\"Only ostensibly\" means generous in appearance but not in reality, which fits the obligation to repay described after the colon. \"Habitually\" and \"conspicuously\" describe how often or how visibly the gifts are given, not whether they are truly generous."
   },
   {
@@ -48,10 +48,10 @@ export default [
     prompt: "Which choice best describes the function of the last sentence in the text?",
     choices: [
       "It reveals that Marta's nervousness has caused her to forget the entire speech.",
-      "It conveys Marta's sense of detachment from her own composed voice, which contrasts with her inner panic.",
       "It suggests that Marta is better prepared than the audience realizes.",
+      "It conveys Marta's sense of detachment from her own composed voice, which contrasts with her inner panic.",
       "It introduces a character who will help Marta finish her speech."
-    ], answer: 1,
+    ], answer: 2,
     explanation: "Marta feels as though the steady voice belongs to someone else, which sets her outward calm against her inner alarm. The forgetting was already established earlier, and the \"better-prepared woman\" is a figure of speech, not a character."
   },
   {
@@ -60,11 +60,11 @@ export default [
     prompt: "Based on the texts, how would Anand most likely respond to Marsh's claim that no available policy could have prevented the catastrophe?",
     choices: [
       "By denying that the rains damaged the harvests",
-      "By agreeing that the famine was unavoidable but disagreeing about its cause",
       "By arguing that human decisions shaped the famine's severity, so weather alone did not fix the outcome",
+      "By agreeing that the famine was unavoidable but disagreeing about its cause",
       "By asserting that medieval agriculture had substantial slack to absorb a poor harvest"
-    ], answer: 2,
-    explanation: "Anand accepts that the rains were exceptional but says hoarding, requisitioning, and refusals to release grain determined who starved, so the outcome was not set by weather alone. He does not deny the rains (A) or claim agriculture had slack (D), and he rejects, rather than accepts, inevitability (B)."
+    ], answer: 1,
+    explanation: "Anand accepts that the rains were exceptional but says hoarding, requisitioning, and refusals to release grain determined who starved, so the outcome was not set by weather alone. He does not deny the rains (A) or claim agriculture had slack (D), and he rejects, rather than accepts, inevitability (C)."
   },
 
   // ---------- Information and Ideas ----------
@@ -85,11 +85,11 @@ export default [
     passage: "The following text is from an original poem.\n\nThe orchard keeps no calendar, and yet\nit knows the hour to let its apples go—\nthey drop, unhurried, into grass still wet,\nas if release were something trees can know.\nI used to read this season as a debt\nthe year collects. But watching the ground glow\nwith fruit the branches willingly forget,\nI wonder if to lose is not to owe.",
     prompt: "Which choice best describes the speaker's change in perspective over the course of the poem?",
     choices: [
-      "The speaker once regarded autumn's losses as a debt exacted by time but now considers them a release that creates no obligation.",
       "The speaker once feared that the orchard would die but now trusts that it will bear fruit again.",
+      "The speaker once regarded autumn's losses as a debt exacted by time but now considers them a release that creates no obligation.",
       "The speaker once envied the orchard's patience but now resents it.",
       "The speaker was once indifferent to autumn but now mourns its passing."
-    ], answer: 0,
+    ], answer: 1,
     explanation: "The speaker says they used to read autumn \"as a debt the year collects\" and now wonders whether losing means owing nothing. The poem never mentions fear of the orchard dying, envy, or mourning."
   },
   {
@@ -104,11 +104,11 @@ export default [
     prompt: "Which choice best uses data from the table to support the researcher's claim?",
     choices: [
       "Under automatic enrollment, participation was highest among workers 45 and older, at 95%.",
-      "Participation among workers under 25 rose from 38% to 91%, an increase of 53 percentage points that was the largest of any age group.",
       "Under automatic enrollment, participation exceeded 90% in every age group.",
-      "Under opt-in enrollment, participation increased with age, from 38% to 76%."
-    ], answer: 1,
-    explanation: "The claim needs both parts: the group least likely to join on its own (under 25 at 38%) and the largest gain from automatic enrollment (53 points versus 38, 27, and 19 for the older groups). Choice D shows only who participates least under opt-in, not that automatic enrollment helps them most."
+      "Under opt-in enrollment, participation increased with age, from 38% to 76%.",
+      "Participation among workers under 25 rose from 38% to 91%, an increase of 53 percentage points that was the largest of any age group."
+    ], answer: 3,
+    explanation: "The claim needs both parts: the group least likely to join on its own (under 25 at 38%) and the largest gain from automatic enrollment (53 points versus 38, 27, and 19 for the older groups). Choice C shows only who participates least under opt-in, not that automatic enrollment helps them most."
   },
   {
     id: 't2-rw2h-11', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence (Quantitative)', difficulty: 'hard',
@@ -122,12 +122,12 @@ export default [
     },
     prompt: "Which choice best uses data from the graph to challenge the student's hypothesis?",
     choices: [
-      "Intensity drops by 25 units from 0° to 30° and by another 25 units from 30° to 45°, a span half as wide, so the rate per degree is not constant.",
       "Intensity reaches zero at 90°, so it must have decreased at every angle shown.",
       "Intensity is half its starting value at 45°, exactly midway between 0° and 90°.",
-      "Intensity drops by 25 units from 45° to 60° and by 25 units from 60° to 90°, so the rate per degree is constant."
-    ], answer: 0,
-    explanation: "A constant rate would mean equal drops over equal angle spans. A 25-unit drop over 30° (0° to 30°) and again over 15° (30° to 45°) shows the rate changes. Choice C is actually what a constant rate would predict, and choice D wrongly treats 15° and 30° spans as equal."
+      "Intensity drops by 25 units from 45° to 60° and by 25 units from 60° to 90°, so the rate per degree is constant.",
+      "Intensity drops by 25 units from 0° to 30° and by another 25 units from 30° to 45°, a span half as wide, so the rate per degree is not constant."
+    ], answer: 3,
+    explanation: "A constant rate would mean equal drops over equal angle spans. A 25-unit drop over 30° (0° to 30°) and again over 15° (30° to 45°) shows the rate changes. Choice B is actually what a constant rate would predict, and choice C wrongly treats 15° and 30° spans as equal."
   },
   {
     id: 't2-rw2h-12', type: 'mc', domain: 'Information and Ideas', skill: 'Command of Evidence (Textual)', difficulty: 'hard',
@@ -135,10 +135,10 @@ export default [
     prompt: "Which finding, if true, would most directly support Aranda's hypothesis?",
     choices: [
       "Households that had shared often in the past received larger portions in later weeks, regardless of their recent hunting success.",
-      "Hunters who brought back the most meat were widely praised in the community's songs.",
       "The portions a household received tracked its own recent hunting failures and were unrelated to how often it had shared in the past.",
+      "Hunters who brought back the most meat were widely praised in the community's songs.",
       "The amount of meat an individual hunter brought back varied widely from week to week."
-    ], answer: 2,
+    ], answer: 1,
     explanation: "If portions follow need after failed hunts and not past generosity, sharing is acting as insurance rather than as a reward. Choice A would support the rival explanation, and choice D establishes only that hunting is unpredictable, not that sharing responds to that unpredictability."
   },
   {
@@ -146,12 +146,12 @@ export default [
     passage: "Mycologists comparing two puffball species found that Species A produces spores roughly twice the diameter of those of Species B. Larger spores sink more quickly through air and therefore tend to settle nearer the parent. Surveys showed that new colonies of Species A almost always appear within a few meters of an existing colony, whereas colonies of Species B often appear hundreds of meters from the nearest known one. The researchers therefore suggest that ______",
     prompt: "Which choice most logically completes the text?",
     choices: [
+      "the difference in spore size may help explain the difference in how far each species' colonies spread.",
       "spore size is the sole factor determining where puffball colonies become established.",
       "Species B is better adapted to survive in new habitats than Species A is.",
-      "Species A's spores must be less likely to germinate than Species B's spores are.",
-      "the difference in spore size may help explain the difference in how far each species' colonies spread."
-    ], answer: 3,
-    explanation: "The larger, faster-sinking spores of A match its tightly clustered colonies, so spore size plausibly contributes to the pattern. Choice A overstates the evidence with \"sole,\" and choices B and C introduce adaptation and germination, which the text never discusses."
+      "Species A's spores must be less likely to germinate than Species B's spores are."
+    ], answer: 0,
+    explanation: "The larger, faster-sinking spores of A match its tightly clustered colonies, so spore size plausibly contributes to the pattern. Choice B overstates the evidence with \"sole,\" and choices C and D introduce adaptation and germination, which the text never discusses."
   },
   {
     id: 't2-rw2h-14', type: 'mc', domain: 'Information and Ideas', skill: 'Inferences', difficulty: 'hard',
@@ -171,7 +171,7 @@ export default [
     id: 't2-rw2h-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
     passage: "Before satellites made precise measurement routine, mapmakers of the eighteenth century relied on three basic ______ a compass, a chain for measuring distance, and a theodolite for measuring angles.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["tools:", "tools,", "tools;", "tools"], answer: 0,
+    choices: ["tools,", "tools:", "tools;", "tools"], answer: 1,
     explanation: "A colon correctly follows a complete clause to introduce the list of the three tools. A comma, semicolon, or no punctuation at all would leave the list improperly attached."
   },
   {
@@ -185,7 +185,7 @@ export default [
     id: 't2-rw2h-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'medium',
     passage: "A camera obscura is a darkened room with a small hole in one wall. Light from outside travels in straight lines through the ______ the image it projects onto the opposite wall is therefore upside down.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["hole,", "hole", "hole;", "hole:"], answer: 2,
+    choices: ["hole,", "hole", "hole:", "hole;"], answer: 3,
     explanation: "Two independent clauses are joined here, and a semicolon can do that on its own. A comma alone creates a comma splice, no punctuation creates a run-on, and a colon would wrongly suggest the second clause explains the first."
   },
   {
@@ -199,7 +199,7 @@ export default [
     id: 't2-rw2h-19', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
     passage: "The central claim of Lindqvist's monograph—that kinship terms actively structure economic obligations rather than merely labeling ______ rests on data from fourteen households.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["relationships,", "relationships;", "relationships", "relationships—"], answer: 3,
+    choices: ["relationships—", "relationships,", "relationships;", "relationships"], answer: 0,
     explanation: "The dash after \"monograph\" opens an interrupting phrase, so a matching dash is needed to close it before the main verb \"rests.\" Any other punctuation, or none, leaves the opening dash unmatched."
   },
   {
@@ -207,18 +207,18 @@ export default [
     passage: "The harbor surveys of the early twentieth century were slow, painstaking work. Having spent decades correcting the errors that had accumulated in earlier charts of the coastline, ______",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: [
-      "the atlas that Imre Kovács published in 1902 became his finest work.",
       "Imre Kovács published an atlas in 1902 that he considered his finest work.",
+      "the atlas that Imre Kovács published in 1902 became his finest work.",
       "the 1902 atlas was widely regarded as Kovács's finest work.",
       "Kovács's finest work was the atlas published in 1902."
-    ], answer: 1,
-    explanation: "The opening phrase describes a person who spent decades correcting charts, so the person must be the grammatical subject that follows the comma. Only choice B names Imre Kovács as the subject; in the others an atlas or a \"work\" would illogically be the one who spent the decades."
+    ], answer: 0,
+    explanation: "The opening phrase describes a person who spent decades correcting charts, so the person must be the grammatical subject that follows the comma. Only choice A names Imre Kovács as the subject; in the others an atlas or a \"work\" would illogically be the one who spent the decades."
   },
   {
     id: 't2-rw2h-21', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
     passage: "Though rarely remembered today, the treaty, which was negotiated in secret and signed in the spring of 1291 ______ ended nearly a decade of border disputes between the two kingdoms.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    choices: ["1291,", "1291;", "1291", "1291:"], answer: 0,
+    choices: ["1291;", "1291,", "1291", "1291:"], answer: 1,
     explanation: "The relative clause beginning with \"which\" is nonessential and was opened by a comma after \"treaty,\" so it must be closed by a comma before the verb \"ended.\" A semicolon or colon would separate the subject from its verb, and omitting the comma leaves the clause unclosed."
   },
 
@@ -227,14 +227,14 @@ export default [
     id: 't2-rw2h-22', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'medium',
     passage: "Human eyes respond to light with wavelengths between roughly 400 and 700 nanometers. ______ this range is not a boundary of perception for every species: bees, for instance, can see ultraviolet light, which lies just below 400 nanometers.",
     prompt: "Which choice completes the text with the most logical transition?",
-    choices: ["Therefore,", "Similarly,", "Specifically,", "However,"], answer: 3,
+    choices: ["However,", "Therefore,", "Similarly,", "Specifically,"], answer: 0,
     explanation: "The second sentence contrasts with the first by saying the human range is not universal, so a contrast transition is needed. \"Therefore,\" \"Similarly,\" and \"Specifically\" all signal relationships the sentences do not have."
   },
   {
     id: 't2-rw2h-23', type: 'mc', domain: 'Expression of Ideas', skill: 'Transitions', difficulty: 'medium',
     passage: "Mushrooms appear above ground only briefly, often vanishing within days of emerging after a heavy rain. ______ the underground network of threads from which they arise can persist for decades.",
     prompt: "Which choice completes the text with the most logical transition?",
-    choices: ["Therefore,", "By contrast,", "Likewise,", "For example,"], answer: 1,
+    choices: ["Therefore,", "Likewise,", "For example,", "By contrast,"], answer: 3,
     explanation: "The short life of the mushroom is set against the long life of the underground network, so \"By contrast\" is correct. \"Likewise\" would suggest the network is also short-lived, and the second sentence is neither a result nor an example of the first."
   },
   {
@@ -251,10 +251,10 @@ export default [
     choices: [
       "Mycorrhizal fungi, a name derived from Greek words for \"fungus\" and \"root,\" form partnerships with most land plants and may connect neighboring trees.",
       "The threads of mycorrhizal fungi extend far beyond a plant's roots, increasing the area from which water and minerals can be absorbed.",
-      "Mycorrhizal fungi and plant roots form a partnership in which the fungus's far-reaching threads help the plant absorb water and minerals, and the plant in return supplies the fungus with sugars.",
-      "Plants supply sugars made by photosynthesis to mycorrhizal fungi, which some studies suggest may link neighboring trees."
-    ], answer: 2,
-    explanation: "Only choice C states what each partner gives and receives. Choices B and D describe the benefit to just one partner, and choice A mentions the partnership without any benefit."
+      "Plants supply sugars made by photosynthesis to mycorrhizal fungi, which some studies suggest may link neighboring trees.",
+      "Mycorrhizal fungi and plant roots form a partnership in which the fungus's far-reaching threads help the plant absorb water and minerals, and the plant in return supplies the fungus with sugars."
+    ], answer: 3,
+    explanation: "Only choice D states what each partner gives and receives. Choices B and C describe the benefit to just one partner, and choice A mentions the partnership without any benefit."
   },
   {
     id: 't2-rw2h-26', type: 'mc', domain: 'Expression of Ideas', skill: 'Rhetorical Synthesis', difficulty: 'hard',
@@ -263,10 +263,10 @@ export default [
     choices: [
       "Portolan charts, which appeared in the thirteenth century, showed coastlines and harbors in detail, while many mappae mundi were painted on parchment.",
       "Both portolan charts and mappae mundi were made in the Middle Ages, and neither relied on modern surveying methods.",
-      "Portolan charts were covered with compass lines and showed coastlines and harbors but few or no inland features.",
-      "Whereas mappae mundi often arranged the world around a religious center such as Jerusalem, portolan charts served sailors, showing coastlines and harbors with a web of compass lines."
-    ], answer: 3,
-    explanation: "Choice D sets the symbolic, religious organization of mappae mundi against the practical, navigational design of portolan charts. Choice A contrasts a date with a material, not purposes; choice B adds a claim not in the notes; and choice C describes only one kind of map."
+      "Whereas mappae mundi often arranged the world around a religious center such as Jerusalem, portolan charts served sailors, showing coastlines and harbors with a web of compass lines.",
+      "Portolan charts were covered with compass lines and showed coastlines and harbors but few or no inland features."
+    ], answer: 2,
+    explanation: "Choice C sets the symbolic, religious organization of mappae mundi against the practical, navigational design of portolan charts. Choice A contrasts a date with a material, not purposes; choice B adds a claim not in the notes; and choice D describes only one kind of map."
   },
   {
     id: 't2-rw2h-27', type: 'mc', domain: 'Expression of Ideas', skill: 'Rhetorical Synthesis', difficulty: 'hard',
