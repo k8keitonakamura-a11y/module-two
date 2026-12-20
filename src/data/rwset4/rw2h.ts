@@ -184,7 +184,7 @@ export default [
   },
   {
     id: 's4-rw2h-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'medium',
-    passage: "The following text is adapted from a short story.\n\nMaren had already packed the good ______, Lars had not yet agreed to sell the cottage.",
+    passage: "The following text is adapted from a short story.\n\nMaren had already packed the good ______ Lars had not yet agreed to sell the cottage.",
     prompt: STD,
     choices: ["china; however,", "china, however,", "china; however", "china however,"], answer: 0,
     explanation: "A conjunctive adverb joining two independent clauses takes a semicolon before it and a comma after it. Choice B is a comma splice, and C and D omit one of the required marks."

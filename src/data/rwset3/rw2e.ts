@@ -177,14 +177,14 @@ export default [
   },
   {
     id: 's3-rw2e-16', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "After a night of heavy rain, the two researchers ______ field notebooks were soaked, so they spent the morning drying the pages beside the fire.",
+    passage: "After a night of heavy rain, the two ______ field notebooks were soaked, so they spent the morning drying the pages beside the fire.",
     prompt: STD,
     choices: ["researcher's", "researchers", "researchers'", "researchers's"], answer: 2,
     explanation: "The notebooks belong to two researchers, so the plural possessive \"researchers'\" is needed. Choice A is singular possessive, B has no apostrophe to show possession, and D is not a correct form."
   },
   {
     id: 's3-rw2e-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "The stage crew checked three things before the curtain ______, the sound cues, and the trapdoor.",
+    passage: "The stage crew checked three things before the curtain ______ the sound cues, and the trapdoor.",
     prompt: STD,
     choices: ["rose: the lights,", "rose, the lights,", "rose the lights,", "rose; the lights,"], answer: 0,
     explanation: "A colon is correct after a complete sentence to introduce a list that explains it. A comma (choice B) or no punctuation (choice C) leaves the list improperly joined, and a semicolon (choice D) must be followed by a complete sentence, not a list."

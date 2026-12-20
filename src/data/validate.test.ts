@@ -89,6 +89,18 @@ describe('validateModule', () => {
     expect(validateModule('rw1', [fine], noCounts)).toEqual([])
   })
 
+  it('rejects punctuation doubled where the key choice meets the passage', () => {
+    const q = mc('d', { passage: 'Maren packed the good ______, Lars had not agreed.', choices: ['china; however,', 'china, however,', 'china; however', 'china however,'], answer: 0 })
+    expect(validateModule('rw1', [q], noCounts).join('\n')).toMatch(/d: .*punctuation/)
+    const ok = mc('e', { passage: 'Maren packed the good ______ Lars had not agreed.', choices: ['china; however,', 'china, however,', 'china; however', 'china however,'], answer: 0 })
+    expect(validateModule('rw1', [ok], noCounts)).toEqual([])
+  })
+
+  it('treats possessive forms as the same word next to the blank', () => {
+    const q = mc('f', { passage: 'The two researchers ______ field notebooks were found.', choices: ["researcher's", 'researchers', "researchers'", "researchers's"], answer: 2 })
+    expect(validateModule('rw1', [q], noCounts).join('\n')).toMatch(/f: .*"researchers".*before the blank/)
+  })
+
   it('rejects empty explanation', () => {
     const errs = validateModule('rw1', [mc('e', { explanation: '  ' })], noCounts)
     expect(errs.join('\n')).toMatch(/e.*explanation/i)

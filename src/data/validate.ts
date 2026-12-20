@@ -47,7 +47,9 @@ function balanced(s: string): boolean {
 }
 
 const WORD = /[A-Za-z0-9']+/g
-const wordList = (t: string) => (t.match(WORD) ?? []).map((w) => w.toLowerCase())
+const rawWords = (t: string) => (t.match(WORD) ?? []).map((w) => w.toLowerCase())
+// Possessive and plural forms count as the same word: researchers' = researcher's = researchers.
+const base = (w: string) => w.replace(/'s$/, '').replace(/'$/, '').replace(/s$/, '')
 
 /** Words right next to the blank that every choice also contains, so the student would read them twice. */
 export function wordsRepeatedAtBlank(q: Question): { before: string[]; after: string[] } {
@@ -55,14 +57,14 @@ export function wordsRepeatedAtBlank(q: Question): { before: string[]; after: st
   const p = q.passage ?? ''
   const at = p.indexOf('______')
   if (q.type !== 'mc' || at < 0) return none
-  const pre = wordList(p.slice(0, at))
-  const post = wordList(p.slice(at + 6))
-  const choices = q.choices.map(wordList)
+  const pre = rawWords(p.slice(0, at))
+  const post = rawWords(p.slice(at + 6))
+  const choices = q.choices.map(rawWords)
+  const same = (a: string[], b: string[]) => a.map(base).join(' ') === b.map(base).join(' ')
   // Longest run of k words that ends the text before the blank and starts every choice (or the mirror image after it).
   const overlap = (side: string[], fromSide: (k: number) => string[], fromChoice: (c: string[], k: number) => string[]) => {
     for (let k = Math.min(side.length, ...choices.map((c) => c.length)); k > 0; k--) {
-      const want = fromSide(k).join(' ')
-      if (choices.every((c) => fromChoice(c, k).join(' ') === want)) return fromSide(k)
+      if (choices.every((c) => same(fromChoice(c, k), fromSide(k)))) return fromSide(k)
     }
     return []
   }
@@ -90,6 +92,15 @@ function checkQuestion(key: ModuleKey, q: Question): string[] {
     const rep = wordsRepeatedAtBlank(q)
     if (rep.before.length) errs.push(`${at}: passage has "${rep.before.join(' ')}" before the blank, but every choice already includes it`)
     if (rep.after.length) errs.push(`${at}: passage has "${rep.after.join(' ')}" after the blank, but every choice already includes it`)
+    const p = q.passage ?? ''
+    const blank = p.indexOf('______')
+    const key = q.choices[q.answer]?.trim() ?? ''
+    if (blank >= 0 && /[,;:.!?]$/.test(key) && /^[,;:.]/.test(p.slice(blank + 6))) {
+      errs.push(`${at}: punctuation doubled after the blank: the key ends in "${key.slice(-1)}" and the passage continues with "${p[blank + 6]}"`)
+    }
+    if (blank >= 0 && /^[,;:.]/.test(key) && /[,;:.]\s*$/.test(p.slice(0, blank))) {
+      errs.push(`${at}: punctuation doubled before the blank`)
+    }
   } else {
     if (section !== 'math') errs.push(`${at}: typed answers only belong in Math`)
     if (q.answers.length === 0) errs.push(`${at}: no accepted answers`)

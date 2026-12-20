@@ -172,7 +172,7 @@ export default [
   // ---------- Standard English Conventions ----------
   {
     id: 's3-rw1-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "Penelope's science fair experiment required only three ______, a lamp, and a tray of bean seeds.",
+    passage: "Penelope's science fair experiment required only three ______ a lamp, and a tray of bean seeds.",
     prompt: STD,
     choices: ["materials, a ruler,", "materials; a ruler,", "materials a ruler,", "materials: a ruler,"], answer: 3,
     explanation: "A colon correctly follows a complete sentence to introduce a list that explains it. A comma or no punctuation would leave the list unattached, and a semicolon must join two independent clauses, which \"a ruler, a lamp, and a tray of bean seeds\" is not."
