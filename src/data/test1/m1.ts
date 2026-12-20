@@ -1,0 +1,136 @@
+import type { Question } from '../../types'
+
+export default [
+  {
+    id: 't1-m1-01', type: 'mc', domain: 'Algebra', skill: 'Linear equations in one variable', difficulty: 'easy',
+    prompt: "A gardener buys one bag of soil for $12 and some tomato seedlings that cost $3 each. She spends a total of $45. How many seedlings did she buy?",
+    choices: ["\\( 15 \\)", "\\( 11 \\)", "\\( 19 \\)", "\\( 33 \\)"], answer: 1,
+    explanation: "Let \\( n \\) be the number of seedlings. Then \\( 3n + 12 = 45 \\), so \\( 3n = 33 \\) and \\( n = 11 \\). Choice A comes from forgetting to subtract the cost of the soil: \\( 45 \\div 3 = 15 \\).",
+  },
+  {
+    id: 't1-m1-02', type: 'mc', domain: 'Algebra', skill: 'Interpreting linear functions', difficulty: 'easy',
+    prompt: "A bike shop charges a one-time fee of $15 plus $8 for each hour a bike is rented. The total cost \\( C \\), in dollars, of renting a bike for \\( h \\) hours is given by \\( C = 15 + 8h \\). What does the number 8 represent in this equation?",
+    choices: ["The one-time fee, in dollars", "The number of hours the bike is rented", "The total cost, in dollars, of renting the bike for 8 hours", "The cost, in dollars, for each hour the bike is rented"], answer: 3,
+    explanation: "The coefficient of \\( h \\) is the rate of change, so each additional hour adds $8 to the cost. The one-time fee is the constant 15, and the total for 8 hours would be \\( 15 + 8(8) = 79 \\), not 8.",
+  },
+  {
+    id: 't1-m1-03', type: 'spr', domain: 'Problem-Solving and Data Analysis', skill: 'Percentages', difficulty: 'easy',
+    prompt: "A school fundraiser has a goal of $2,400. So far, 65% of the goal has been raised. How many dollars have been raised so far?",
+    answers: ["1560"],
+    explanation: "Multiply the goal by the decimal form of 65%: \\( 0.65 \\times 2400 = 1560 \\). The school has raised $1,560 so far.",
+  },
+  {
+    id: 't1-m1-04', type: 'mc', domain: 'Advanced Math', skill: 'Equivalent expressions', difficulty: 'easy',
+    prompt: "Which of the following expressions is equivalent to \\( (x + 3)(x - 5) \\)?",
+    choices: ["\\( x^2 - 2x - 15 \\)", "\\( x^2 + 2x - 15 \\)", "\\( x^2 - 8x - 15 \\)", "\\( x^2 - 15 \\)"], answer: 0,
+    explanation: "Expanding gives \\( x^2 - 5x + 3x - 15 = x^2 - 2x - 15 \\). Choice D leaves out the middle term, which does not cancel because \\( -5x + 3x = -2x \\).",
+  },
+  {
+    id: 't1-m1-05', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Right triangles and the Pythagorean theorem', difficulty: 'easy',
+    prompt: "A flower bed is shaped like a right triangle. The two shorter sides measure 9 meters and 12 meters. What is the length, in meters, of the longest side?",
+    choices: ["\\( \\sqrt{63} \\)", "\\( 21 \\)", "\\( 15 \\)", "\\( 225 \\)"], answer: 2,
+    explanation: "By the Pythagorean theorem, the longest side is \\( \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15 \\). Choice D is the square of the side length, and choice B adds the legs instead.",
+  },
+  {
+    id: 't1-m1-06', type: 'mc', domain: 'Algebra', skill: 'Linear inequalities in one variable', difficulty: 'easy',
+    prompt: "Maya's phone plan includes 20 gigabytes (GB) of data each month, and she has already used 7.5 GB this month. If \\( d \\) represents the additional GB of data she can use without going over her plan's limit, which inequality represents this situation?",
+    choices: ["\\( d \\ge 12.5 \\)", "\\( d \\le 12.5 \\)", "\\( d \\le 27.5 \\)", "\\( d \\ge 27.5 \\)"], answer: 1,
+    explanation: "Her total use, \\( 7.5 + d \\), must be at most 20, so \\( d \\le 12.5 \\). Choice A reverses the inequality sign, and choice C adds 7.5 to 20 instead of subtracting.",
+  },
+  {
+    id: 't1-m1-07', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Mean, median, and range', difficulty: 'easy',
+    prompt: "A bike rental shop rented 8, 12, 10, 20, and 25 bikes on five consecutive days. What is the mean number of bikes rented per day?",
+    choices: ["\\( 12 \\)", "\\( 13 \\)", "\\( 15 \\)", "\\( 17 \\)"], answer: 2,
+    explanation: "The sum is \\( 8 + 12 + 10 + 20 + 25 = 75 \\), and \\( 75 \\div 5 = 15 \\). Choice A is the median and choice D is the range, not the mean.",
+  },
+  {
+    id: 't1-m1-08', type: 'mc', domain: 'Algebra', skill: 'Linear equations in one variable', difficulty: 'medium',
+    prompt: "Bike Shop A charges $10 plus $6 per hour to rent a bike. Bike Shop B charges $4 plus $8 per hour. For how many hours of rental will the two shops charge the same total amount?",
+    choices: ["\\( 3 \\)", "\\( 4 \\)", "\\( 6 \\)", "\\( 7 \\)"], answer: 0,
+    explanation: "Set the costs equal: \\( 10 + 6h = 4 + 8h \\), so \\( 6 = 2h \\) and \\( h = 3 \\). At 3 hours both shops charge $28. At 4 hours Shop A charges $34 and Shop B charges $36, so choice B does not work.",
+  },
+  {
+    id: 't1-m1-09', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'medium',
+    prompt: "A school fundraiser sold 120 tickets to a play. Adult tickets cost $8 each and student tickets cost $5 each, and the total ticket sales were $750. How many adult tickets were sold?",
+    choices: ["\\( 40 \\)", "\\( 50 \\)", "\\( 60 \\)", "\\( 70 \\)"], answer: 1,
+    explanation: "Let \\( a \\) be adult tickets and \\( s \\) be student tickets. Then \\( a + s = 120 \\) and \\( 8a + 5s = 750 \\). Substituting \\( s = 120 - a \\) gives \\( 3a + 600 = 750 \\), so \\( a = 50 \\). Choice D is the number of student tickets.",
+  },
+  {
+    id: 't1-m1-10', type: 'spr', domain: 'Advanced Math', skill: 'Solving quadratic equations', difficulty: 'medium',
+    prompt: "The equation \\( x^2 - 5x - 14 = 0 \\) has two real solutions. What is the positive solution?",
+    answers: ["7"],
+    explanation: "Factor as \\( (x - 7)(x + 2) = 0 \\), so the solutions are \\( x = 7 \\) and \\( x = -2 \\). The positive solution is 7.",
+  },
+  {
+    id: 't1-m1-11', type: 'mc', domain: 'Advanced Math', skill: 'Exponential growth', difficulty: 'medium',
+    prompt: "A biologist starts a bacteria culture with 500 bacteria. The number of bacteria doubles every 3 hours, so the number after \\( t \\) hours is given by \\( N(t) = 500 \\cdot 2^{t/3} \\). How many bacteria are in the culture after 12 hours?",
+    choices: ["\\( 4000 \\)", "\\( 6000 \\)", "\\( 8000 \\)", "\\( 24000 \\)"], answer: 2,
+    explanation: "After 12 hours the culture has doubled \\( 12 \\div 3 = 4 \\) times, so \\( N(12) = 500 \\cdot 2^4 = 500 \\cdot 16 = 8000 \\). Choice A uses only 3 doublings, and choice B multiplies 500 by 12.",
+  },
+  {
+    id: 't1-m1-12', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Unit conversion and rates', difficulty: 'medium',
+    prompt: "A phone data plan allows 9 gigabytes (GB) of data per month. Streaming music uses 600 megabytes (MB) of data per hour. Using 1 GB = 1000 MB, what is the greatest number of hours of music that can be streamed in a month without going over the data limit?",
+    choices: ["\\( 0.067 \\)", "\\( 1.5 \\)", "\\( 5.4 \\)", "\\( 15 \\)"], answer: 3,
+    explanation: "The plan allows \\( 9 \\times 1000 = 9000 \\) MB, and \\( 9000 \\div 600 = 15 \\) hours. Choice A inverts the division, and choice C multiplies 9 by 600 and then converts to GB, which gives a quantity of data instead of a number of hours.",
+  },
+  {
+    id: 't1-m1-13', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Circles: area of a sector', difficulty: 'medium',
+    prompt: "A circular garden has a radius of 6 feet. A gardener plants roses in a sector of the garden with a central angle of \\( 120^\\circ \\). What is the area, in square feet, of the sector planted with roses?",
+    choices: ["\\( 12\\pi \\)", "\\( 4\\pi \\)", "\\( 24\\pi \\)", "\\( 36\\pi \\)"], answer: 0,
+    explanation: "The sector is \\( \\frac{120}{360} = \\frac{1}{3} \\) of the circle, so its area is \\( \\frac{1}{3} \\cdot \\pi \\cdot 6^2 = 12\\pi \\). Choice B is the arc length of the sector, not its area, and choice D is the area of the whole garden.",
+  },
+  {
+    id: 't1-m1-14', type: 'spr', domain: 'Algebra', skill: 'Linear functions from two points', difficulty: 'medium',
+    prompt: "A phone plan's monthly bill is a linear function of the number of extra gigabytes (GB) purchased. The bill is $35 with 2 extra GB and $50 with 5 extra GB. What is the bill, in dollars, with 8 extra GB?",
+    answers: ["65"],
+    explanation: "The rate of change is \\( \\frac{50 - 35}{5 - 2} = 5 \\) dollars per extra GB. Going from 5 to 8 extra GB adds \\( 3 \\times 5 = 15 \\) dollars, so the bill is \\( 50 + 15 = 65 \\).",
+  },
+  {
+    id: 't1-m1-15', type: 'mc', domain: 'Advanced Math', skill: 'Function notation', difficulty: 'medium',
+    prompt: "The function \\( f \\) is defined by \\( f(x) = 2x^2 - 3x + 1 \\). What is the value of \\( f(-2) \\)?",
+    choices: ["\\( -1 \\)", "\\( 3 \\)", "\\( 15 \\)", "\\( 23 \\)"], answer: 2,
+    explanation: "Substitute: \\( f(-2) = 2(4) - 3(-2) + 1 = 8 + 6 + 1 = 15 \\). Choice B comes from mishandling the sign of \\( -3x \\), and choice D squares \\( 2x \\) instead of \\( x \\).",
+  },
+  {
+    id: 't1-m1-16', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'hard',
+    prompt: "\\( 3x + ky = 12 \\)\n\\( 9x + 6y = 20 \\)\n\nIn the system of equations above, \\( k \\) is a constant. For what value of \\( k \\) does the system have no solution?",
+    choices: ["\\( 1 \\)", "\\( 3 \\)", "\\( 6 \\)", "\\( 2 \\)"], answer: 3,
+    explanation: "Multiplying the first equation by 3 gives \\( 9x + 3ky = 36 \\). The lines are parallel when \\( 3k = 6 \\), so \\( k = 2 \\), and the constants differ (36 versus 20), so there is no solution. For any other value of \\( k \\) the system has exactly one solution.",
+  },
+  {
+    id: 't1-m1-17', type: 'mc', domain: 'Advanced Math', skill: 'Quadratics and the discriminant', difficulty: 'hard',
+    prompt: "In the equation \\( 2x^2 - 8x + c = 0 \\), \\( c \\) is a constant. Which of the following could be the value of \\( c \\) if the equation has no real solutions?",
+    choices: ["\\( 2 \\)", "\\( 6 \\)", "\\( 8 \\)", "\\( 10 \\)"], answer: 3,
+    explanation: "There are no real solutions when the discriminant is negative: \\( (-8)^2 - 4(2)(c) = 64 - 8c < 0 \\), so \\( c > 8 \\). Only 10 satisfies this. When \\( c = 8 \\) the discriminant is 0, which gives exactly one real solution.",
+  },
+  {
+    id: 't1-m1-18', type: 'spr', domain: 'Algebra', skill: 'Lines: perpendicular slopes and intercepts', difficulty: 'hard',
+    prompt: "In the \\( xy \\)-plane, line \\( m \\) passes through the point \\( (3, 1) \\) and is perpendicular to the line with equation \\( 3x + 2y = 12 \\). What is the \\( x \\)-coordinate of the \\( x \\)-intercept of line \\( m \\)?",
+    answers: ["3/2", "1.5"],
+    explanation: "The line \\( 3x + 2y = 12 \\) has slope \\( -\\frac{3}{2} \\), so line \\( m \\) has slope \\( \\frac{2}{3} \\). Its equation is \\( y - 1 = \\frac{2}{3}(x - 3) \\), or \\( y = \\frac{2}{3}x - 1 \\). Setting \\( y = 0 \\) gives \\( x = \\frac{3}{2} \\).",
+  },
+  {
+    id: 't1-m1-19', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Percent change', difficulty: 'hard',
+    prompt: "A bike rental shop raised its daily rental price by 20%. Later, the shop offered a 25% discount off the new price. The discounted price is $54. What was the daily rental price before the 20% increase?",
+    choices: ["$45.00", "$48.60", "$60.00", "$72.00"], answer: 2,
+    explanation: "If the original price is \\( p \\), the final price is \\( p(1.20)(0.75) = 0.90p \\). Setting \\( 0.90p = 54 \\) gives \\( p = 60 \\). Choice D is the price after the increase but before the discount, and choice B wrongly applies a net 10% decrease to $54.",
+  },
+  {
+    id: 't1-m1-20', type: 'mc', domain: 'Advanced Math', skill: 'Exponential decay and percent rates', difficulty: 'hard',
+    prompt: "After an antibiotic is added, a bacteria culture's population decreases by 15% every 2 hours. The population \\( P \\) after \\( h \\) hours is modeled by \\( P(h) = P_0(0.85)^{h/2} \\), where \\( P_0 \\) is the initial population. To the nearest tenth of a percent, by what percent does the population decrease each hour?",
+    choices: ["\\( 7.5\\% \\)", "\\( 7.8\\% \\)", "\\( 92.2\\% \\)", "\\( 15\\% \\)"], answer: 1,
+    explanation: "Each hour the population is multiplied by \\( 0.85^{1/2} \\approx 0.922 \\), which is a decrease of \\( 1 - 0.922 = 0.078 \\), or about 7.8%. Choice A just halves 15%, which ignores compounding, and choice C is the percent of the population that remains each hour.",
+  },
+  {
+    id: 't1-m1-21', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Circle equations', difficulty: 'hard',
+    prompt: "In the \\( xy \\)-plane, a circle has the equation \\( x^2 + y^2 - 6x + 10y + 18 = 0 \\). What is the radius of the circle?",
+    choices: ["\\( 4 \\)", "\\( 8 \\)", "\\( 16 \\)", "\\( \\sqrt{34} \\)"], answer: 0,
+    explanation: "Complete the square: \\( (x^2 - 6x + 9) + (y^2 + 10y + 25) = -18 + 9 + 25 \\), so \\( (x - 3)^2 + (y + 5)^2 = 16 \\). The radius is \\( \\sqrt{16} = 4 \\). Choice C is the radius squared.",
+  },
+  {
+    id: 't1-m1-22', type: 'spr', domain: 'Advanced Math', skill: 'Vertex of a parabola', difficulty: 'hard',
+    prompt: "The graph of \\( y = -2x^2 + 12x - 7 \\) in the \\( xy \\)-plane is a parabola with vertex \\( (h, k) \\). What is the value of \\( h + k \\)?",
+    answers: ["14"],
+    explanation: "The vertex has \\( h = -\\frac{12}{2(-2)} = 3 \\). Then \\( k = -2(9) + 12(3) - 7 = -18 + 36 - 7 = 11 \\). So \\( h + k = 3 + 11 = 14 \\).",
+  },
+] satisfies Question[]

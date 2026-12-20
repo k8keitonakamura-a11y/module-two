@@ -1,0 +1,151 @@
+import type { Question } from '../../types'
+
+export default [
+  {
+    id: 't1-m2h-01', type: 'mc', domain: 'Algebra', skill: 'Linear equations in one variable', difficulty: 'easy',
+    prompt: "A patient's blood concentration of a drug, in milligrams per liter (mg/L), is modeled by \\( C(t) = 48 - 6t \\), where \\( t \\) is the number of hours after the first measurement. At what value of \\( t \\) is the concentration 12 mg/L?",
+    choices: ["\\( 2 \\)", "\\( 6 \\)", "\\( 8 \\)", "\\( 36 \\)"], answer: 1,
+    explanation: "Set \\( 48 - 6t = 12 \\). Then \\( 6t = 36 \\), so \\( t = 6 \\). Choice D is the drop in concentration (36 mg/L), not the time.",
+  },
+  {
+    id: 't1-m2h-02', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Percentages', difficulty: 'easy',
+    prompt: "A survey asked 850 randomly selected voters whether they support a proposed bond measure. Of those surveyed, 40% said they support it. How many of the surveyed voters support the measure?",
+    choices: ["\\( 340 \\)", "\\( 425 \\)", "\\( 510 \\)", "\\( 850 \\)"], answer: 0,
+    explanation: "40% of 850 is \\( 0.40 \\times 850 = 340 \\). Choice C (510) is the number who do not support the measure.",
+  },
+  {
+    id: 't1-m2h-03', type: 'mc', domain: 'Algebra', skill: 'Linear inequalities in one variable', difficulty: 'medium',
+    prompt: "A manufacturing plant has a fixed weekly cost of $1,200 and an additional cost of $4.50 for each unit it produces. Each unit sells for $9.00. What is the least whole number of units the plant must produce and sell in a week to earn a profit of at least $3,000?",
+    choices: ["\\( 667 \\)", "\\( 933 \\)", "\\( 934 \\)", "\\( 4{,}200 \\)"], answer: 2,
+    explanation: "Profit is \\( 9x - (1200 + 4.5x) = 4.5x - 1200 \\). Requiring \\( 4.5x - 1200 \\ge 3000 \\) gives \\( x \\ge 933.33\\ldots \\), so the least whole number is 934. Choice B rounds down, which gives a profit just under $3,000.",
+  },
+  {
+    id: 't1-m2h-04', type: 'mc', domain: 'Advanced Math', skill: 'Exponential growth and decay', difficulty: 'medium',
+    prompt: "An investment account is opened with $2,500 and grows exponentially, increasing by 4% every 12 months. Which equation gives the value \\( V \\), in dollars, of the account \\( m \\) months after it is opened?",
+    choices: [
+      "\\( V = 2500(1.04)^{12m} \\)",
+      "\\( V = 2500\\left(1 + \\frac{0.04}{12}\\right)^{m} \\)",
+      "\\( V = 2500(1.0033)^{12m} \\)",
+      "\\( V = 2500(1.04)^{m/12} \\)",
+    ], answer: 3,
+    explanation: "The account is multiplied by 1.04 once every 12 months, so after \\( m \\) months it has been multiplied by 1.04 a total of \\( m/12 \\) times. Choice B uses a monthly rate of \\( \\frac{0.04}{12} \\), which would grow the account by more than 4% every 12 months.",
+  },
+  {
+    id: 't1-m2h-05', type: 'mc', domain: 'Algebra', skill: 'Linear functions', difficulty: 'medium',
+    prompt: "A drug's concentration in a patient's blood decreases at a constant rate. At 2 hours after the drug was given, the concentration was 38 mg/L, and at 5 hours it was 20 mg/L. Which equation gives the concentration \\( C \\), in mg/L, \\( t \\) hours after the drug was given?",
+    choices: [
+      "\\( C = -6t + 38 \\)",
+      "\\( C = -6t + 50 \\)",
+      "\\( C = -6t + 26 \\)",
+      "\\( C = -18t + 74 \\)",
+    ], answer: 1,
+    explanation: "The slope is \\( \\frac{20 - 38}{5 - 2} = -6 \\). Substituting \\( t = 2 \\), \\( C = 38 \\) gives \\( 38 = -12 + b \\), so \\( b = 50 \\). Choice A uses the concentration at \\( t = 2 \\) as the intercept.",
+  },
+  {
+    id: 't1-m2h-06', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Circles', difficulty: 'medium',
+    prompt: "A satellite moves in a circular orbit whose center is the center of Earth. The satellite is 6,900 kilometers from Earth's center. During one observation, the satellite moves along its orbit through a central angle of \\( 120^\\circ \\). What is the length, in kilometers, of the arc the satellite travels?",
+    choices: ["\\( 4600\\pi \\)", "\\( 6900\\pi \\)", "\\( 9200\\pi \\)", "\\( 13800\\pi \\)"], answer: 0,
+    explanation: "The full circumference is \\( 2\\pi(6900) = 13800\\pi \\). An arc of \\( 120^\\circ \\) is \\( \\frac{120}{360} = \\frac{1}{3} \\) of that, which is \\( 4600\\pi \\). Choice D is the entire orbit.",
+  },
+  {
+    id: 't1-m2h-07', type: 'spr', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'medium',
+    prompt: "A client splits $12,000 between two accounts. One account earns 3% simple interest per year and the other earns 5% simple interest per year. After one year, the interest earned from the two accounts is $520 in total. How many dollars were invested in the account that earns 5%?",
+    answers: ["8000"],
+    explanation: "Let \\( x \\) be the amount at 5%. Then \\( 0.05x + 0.03(12000 - x) = 520 \\), which simplifies to \\( 0.02x + 360 = 520 \\). So \\( x = 8000 \\). Check: \\( 0.05(8000) + 0.03(4000) = 400 + 120 = 520 \\).",
+  },
+  {
+    id: 't1-m2h-08', type: 'mc', domain: 'Advanced Math', skill: 'Quadratic functions', difficulty: 'medium',
+    prompt: "A plant's weekly profit, in thousands of dollars, from producing \\( x \\) hundred units of a product is modeled by \\( P(x) = -2x^2 + 120x - 1000 \\). According to the model, what is the maximum possible weekly profit, in thousands of dollars?",
+    choices: ["\\( 30 \\)", "\\( 600 \\)", "\\( 800 \\)", "\\( 1800 \\)"], answer: 2,
+    explanation: "The maximum occurs at the vertex, \\( x = -\\frac{120}{2(-2)} = 30 \\). Then \\( P(30) = -1800 + 3600 - 1000 = 800 \\). Choice A is the number of hundreds of units that gives the maximum, not the profit.",
+  },
+  {
+    id: 't1-m2h-09', type: 'mc', domain: 'Algebra', skill: 'Linear inequalities in two variables', difficulty: 'medium',
+    prompt: "A plant makes two models of a part, A and B. Each A requires 3 hours of machine time and each B requires 5 hours. The machine can run at most 120 hours per week, and a contract requires at least 18 units of A to be made each week. What is the greatest number of units of B the plant can make in one week?",
+    choices: ["\\( 13 \\)", "\\( 14 \\)", "\\( 15 \\)", "\\( 24 \\)"], answer: 0,
+    explanation: "With \\( a \\ge 18 \\) units of A, \\( 3a + 5b \\le 120 \\) leaves at most \\( 5b \\le 120 - 54 = 66 \\), so \\( b \\le 13.2 \\). Only whole units can be made, so the greatest is 13. Choice D ignores the contract requirement for A.",
+  },
+  {
+    id: 't1-m2h-10', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Sample statistics and margin of error', difficulty: 'medium',
+    prompt: "A poll of 1,200 randomly selected voters in a city found that 54% support a transit measure. The poll reported a margin of error of 3 percentage points at a 95% confidence level. Which of the following is best supported by this information?",
+    choices: [
+      "Exactly 54% of all voters in the city support the measure.",
+      "Between 51% and 57% of the 1,200 voters surveyed support the measure.",
+      "The measure will receive more than 50% of the votes in an election.",
+      "The percent of all voters in the city who support the measure is plausibly between 51% and 57%.",
+    ], answer: 3,
+    explanation: "The sample result of 54% is an estimate of the population percentage, and the margin of error gives a plausible interval of 51% to 57% for all voters in the city. Choice B is wrong because exactly 54% of the sampled voters support the measure. Choice C overstates the result, since the interval and the poll do not predict an election.",
+  },
+  {
+    id: 't1-m2h-11', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'hard',
+    prompt: "\\( 5x + 2y = 11 \\)\n\\( (k + 1)x + 6y = 3m \\)\nIn the system of equations above, \\( k \\) and \\( m \\) are constants. The system has infinitely many solutions. What is the value of \\( k + m \\)?",
+    choices: ["\\( 11 \\)", "\\( 14 \\)", "\\( 25 \\)", "\\( 26 \\)"], answer: 2,
+    explanation: "Multiplying the first equation by 3 gives \\( 15x + 6y = 33 \\). For infinitely many solutions the second equation must match it, so \\( k + 1 = 15 \\) and \\( 3m = 33 \\). Then \\( k = 14 \\), \\( m = 11 \\), and \\( k + m = 25 \\). Choice D comes from setting \\( k = 15 \\).",
+  },
+  {
+    id: 't1-m2h-12', type: 'mc', domain: 'Advanced Math', skill: 'Radical equations', difficulty: 'hard',
+    prompt: "What is the sum of all values of \\( x \\) that satisfy the equation \\( \\sqrt{x + 14} = x + 2 \\)?",
+    choices: ["\\( -3 \\)", "\\( 2 \\)", "\\( 5 \\)", "\\( 14 \\)"], answer: 1,
+    explanation: "Squaring both sides gives \\( x + 14 = x^2 + 4x + 4 \\), so \\( x^2 + 3x - 10 = 0 \\) and \\( x = 2 \\) or \\( x = -5 \\). Checking, \\( x = 2 \\) works (\\( \\sqrt{16} = 4 \\)), but \\( x = -5 \\) gives \\( 3 = -3 \\), which is false. The only solution is 2; choice A is the sum of both roots, including the extraneous one.",
+  },
+  {
+    id: 't1-m2h-13', type: 'spr', domain: 'Advanced Math', skill: 'Quadratic equations and discriminants', difficulty: 'hard',
+    prompt: "In the \\( xy \\)-plane, the line \\( y = 2x + k \\), where \\( k \\) is a constant, intersects the parabola \\( y = x^2 - 6x + 10 \\) at exactly one point. What is the value of \\( k \\)?",
+    answers: ["-6"],
+    explanation: "Setting the expressions equal gives \\( x^2 - 8x + (10 - k) = 0 \\). One intersection point means the discriminant is zero: \\( 64 - 4(10 - k) = 0 \\), so \\( 24 + 4k = 0 \\) and \\( k = -6 \\). Check: the equation becomes \\( (x - 4)^2 = 0 \\).",
+  },
+  {
+    id: 't1-m2h-14', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations in context', difficulty: 'hard',
+    prompt: "A poll surveyed 1,000 voters: 600 live in urban areas and 400 live in rural areas. Overall, 52% of the 1,000 voters said they support a ballot measure. The percent of urban voters who support the measure is 10 percentage points greater than the percent of rural voters who support it. What percent of the surveyed urban voters support the measure?",
+    choices: ["\\( 46\\% \\)", "\\( 52\\% \\)", "\\( 54\\% \\)", "\\( 56\\% \\)"], answer: 3,
+    explanation: "Let \\( r \\) be the rural percent, so the urban percent is \\( r + 10 \\). Supporters total \\( 600(r+10) + 400r = 52{,}000 \\) in percent-voters, so \\( 1000r + 6000 = 52{,}000 \\) and \\( r = 46 \\). The urban percent is 56%; choice A is the rural percent.",
+  },
+  {
+    id: 't1-m2h-15', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Percent change', difficulty: 'hard',
+    prompt: "The value of an investment account increased by 20% during the first year, decreased by 25% during the second year, and increased by 30% during the third year. At the end of the third year the account was worth $14,040. What was the value of the account, in dollars, at the start of the first year?",
+    choices: ["$10,800", "$11,232", "$12,000", "$16,427"], answer: 2,
+    explanation: "The overall multiplier is \\( 1.20 \\times 0.75 \\times 1.30 = 1.17 \\), so the starting value is \\( \\frac{14040}{1.17} = 12000 \\). Choice B adds the percents (+25% overall) instead of multiplying the factors, and choice D multiplies by 1.17 instead of dividing.",
+  },
+  {
+    id: 't1-m2h-16', type: 'mc', domain: 'Advanced Math', skill: 'Exponential growth and decay', difficulty: 'hard',
+    prompt: "Immediately after a dose, a patient's blood contains the drug at a concentration of 120 mg/L. Each hour, the concentration decreases by 15% of its value at the start of that hour. What is the least whole number of hours after the dose at which the concentration is below 30 mg/L?",
+    choices: ["\\( 8 \\)", "\\( 9 \\)", "\\( 10 \\)", "\\( 12 \\)"], answer: 1,
+    explanation: "The concentration after \\( t \\) hours is \\( 120(0.85)^t \\). Solving \\( 0.85^t < 0.25 \\) gives \\( t > 8.5\\ldots \\). Checking, \\( 120(0.85)^8 \\approx 32.7 \\) is still above 30, while \\( 120(0.85)^9 \\approx 27.8 \\) is below 30, so the answer is 9.",
+  },
+  {
+    id: 't1-m2h-17', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Circle equations', difficulty: 'hard',
+    prompt: "In a diagram of a coordinate plane, the path of a satellite is modeled by the circle with equation \\( x^2 + y^2 - 12x + 10y + k = 0 \\), where \\( k \\) is a constant. The radius of the circle is 9 units. What is the value of \\( k \\)?",
+    choices: ["\\( -20 \\)", "\\( 20 \\)", "\\( 61 \\)", "\\( 142 \\)"], answer: 0,
+    explanation: "Completing the square gives \\( (x - 6)^2 + (y + 5)^2 = 61 - k \\). The radius is 9, so \\( 61 - k = 81 \\) and \\( k = -20 \\). Choice D comes from adding 81 to 61 instead of subtracting.",
+  },
+  {
+    id: 't1-m2h-18', type: 'spr', domain: 'Algebra', skill: 'Linear equations in two variables', difficulty: 'hard',
+    prompt: "In the \\( xy \\)-plane, line \\( k \\) has the equation \\( 3x + 4y = 44 \\). Line \\( m \\) is perpendicular to line \\( k \\) and has an \\( x \\)-intercept of \\( -2 \\). Lines \\( k \\) and \\( m \\) intersect at the point \\( (p, q) \\). What is the value of \\( p + q \\)?",
+    answers: ["12"],
+    explanation: "Line \\( k \\) has slope \\( -\\frac{3}{4} \\), so line \\( m \\) has slope \\( \\frac{4}{3} \\) and equation \\( y = \\frac{4}{3}(x + 2) \\). Substituting into \\( 3x + 4y = 44 \\) gives \\( 9x + 16x + 32 = 132 \\), so \\( p = 4 \\) and \\( q = 8 \\). Then \\( p + q = 12 \\).",
+  },
+  {
+    id: 't1-m2h-19', type: 'mc', domain: 'Advanced Math', skill: 'Polynomial factors and the remainder theorem', difficulty: 'hard',
+    prompt: "The polynomial \\( x^3 + ax^2 + bx - 6 \\), where \\( a \\) and \\( b \\) are constants, is divisible by both \\( x - 1 \\) and \\( x + 2 \\). What is the value of \\( 2a + 3b \\)?",
+    choices: ["\\( 5 \\)", "\\( 7 \\)", "\\( 9 \\)", "\\( 11 \\)"], answer: 3,
+    explanation: "Since \\( x - 1 \\) is a factor, \\( p(1) = 1 + a + b - 6 = 0 \\), so \\( a + b = 5 \\). Since \\( x + 2 \\) is a factor, \\( p(-2) = -8 + 4a - 2b - 6 = 0 \\), so \\( 2a - b = 7 \\). Solving gives \\( a = 4 \\) and \\( b = 1 \\), so \\( 2a + 3b = 11 \\). Choices A, B, and C are \\( a + b \\), \\( 2a - b \\), and \\( 2a + b \\).",
+  },
+  {
+    id: 't1-m2h-20', type: 'spr', domain: 'Problem-Solving and Data Analysis', skill: 'Mean and weighted averages', difficulty: 'hard',
+    prompt: "A sample of voters was drawn from two precincts, A and B. The mean age of the sampled voters from precinct A was 44 years, and the mean age of the sampled voters from precinct B was 52 years. The mean age of all the sampled voters was 49 years. What fraction of the sampled voters were from precinct B?",
+    answers: ["5/8", "0.625"],
+    explanation: "Let \\( f \\) be the fraction from B. Then \\( 44(1 - f) + 52f = 49 \\), so \\( 44 + 8f = 49 \\) and \\( f = \\frac{5}{8} \\). Check: with 3 voters from A and 5 from B, the mean is \\( \\frac{132 + 260}{8} = 49 \\).",
+  },
+  {
+    id: 't1-m2h-21', type: 'spr', domain: 'Geometry and Trigonometry', skill: 'Right triangle trigonometry', difficulty: 'hard',
+    prompt: "For a positive constant \\( k \\), the angles \\( (5k)^\\circ \\) and \\( (k + 12)^\\circ \\) are both acute, and \\( \\sin(5k)^\\circ = \\cos(k + 12)^\\circ \\). What is the value of \\( k \\)?",
+    answers: ["13"],
+    explanation: "Because \\( \\cos x^\\circ = \\sin(90 - x)^\\circ \\), two acute angles with equal sine and cosine are complementary. So \\( 5k + (k + 12) = 90 \\), which gives \\( 6k = 78 \\) and \\( k = 13 \\). Check: \\( \\sin 65^\\circ = \\cos 25^\\circ \\).",
+  },
+  {
+    id: 't1-m2h-22', type: 'mc', domain: 'Advanced Math', skill: 'Rational equations', difficulty: 'hard',
+    prompt: "At a manufacturing plant, machine A takes 5 hours longer than machine B to complete a production run working alone. When both machines work together at their constant rates, they complete the run in 6 hours. How many hours would machine A take to complete the run working alone?",
+    choices: ["\\( 6 \\)", "\\( 10 \\)", "\\( 15 \\)", "\\( 21 \\)"], answer: 2,
+    explanation: "Let B take \\( t \\) hours, so A takes \\( t + 5 \\). Then \\( \\frac{1}{t} + \\frac{1}{t+5} = \\frac{1}{6} \\), which gives \\( 6(2t + 5) = t^2 + 5t \\) and \\( t^2 - 7t - 30 = 0 \\), so \\( t = 10 \\). Machine A takes 15 hours; choice B is the time for machine B.",
+  },
+] satisfies Question[]

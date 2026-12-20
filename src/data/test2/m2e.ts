@@ -1,0 +1,150 @@
+import type { Question } from '../../types'
+
+export default [
+  {
+    id: 't2-m2e-01', type: 'mc', domain: 'Algebra', skill: 'Linear equations in one variable', difficulty: 'easy',
+    prompt: "At a farmers market, a customer buys \\( p \\) pounds of peaches at $2.50 per pound and pays a $1.00 fee for a reusable bag. The total cost is $11.00. What is the value of \\( p \\)?",
+    choices: ["\\( 3 \\)", "\\( 4 \\)", "\\( 5 \\)", "\\( 6 \\)"], answer: 1,
+    explanation: "The equation is \\( 2.5p + 1 = 11 \\). Subtract 1 to get \\( 2.5p = 10 \\), so \\( p = 4 \\). Choice C comes from dividing 11 by 2.5 and rounding without removing the $1.00 fee first.",
+  },
+  {
+    id: 't2-m2e-02', type: 'spr', domain: 'Algebra', skill: 'Linear equations in one variable', difficulty: 'easy',
+    prompt: "A taxi company charges a base fee of $3 plus $2 for each mile traveled. A rider's total fare is $17. How many miles did the rider travel?",
+    answers: ["7"],
+    explanation: "Write \\( 3 + 2m = 17 \\). Subtract 3 to get \\( 2m = 14 \\), so \\( m = 7 \\). Check: \\( 3 + 2(7) = 17 \\).",
+  },
+  {
+    id: 't2-m2e-03', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Mean, median, and spread', difficulty: 'easy',
+    prompt: "A basketball team scored 18, 24, 21, 25, and 27 points in its last five games. What is the mean number of points the team scored per game?",
+    choices: ["\\( 21 \\)", "\\( 22 \\)", "\\( 23 \\)", "\\( 24 \\)"], answer: 2,
+    explanation: "The sum is \\( 18 + 24 + 21 + 25 + 27 = 115 \\), and \\( 115 \\div 5 = 23 \\). Choice D is the median (the middle value when the scores are ordered), not the mean.",
+  },
+  {
+    id: 't2-m2e-04', type: 'mc', domain: 'Advanced Math', skill: 'Function notation', difficulty: 'easy',
+    prompt: "The function \\( f \\) is defined by \\( f(x) = x^2 + 3x - 2 \\). What is the value of \\( f(3) \\)?",
+    choices: ["\\( 10 \\)", "\\( 12 \\)", "\\( 14 \\)", "\\( 16 \\)"], answer: 3,
+    explanation: "Substitute 3 for \\( x \\): \\( f(3) = 3^2 + 3(3) - 2 = 9 + 9 - 2 = 16 \\). Choice A results from adding 3 instead of multiplying \\( 3 \\) by \\( 3 \\) in the middle term.",
+  },
+  {
+    id: 't2-m2e-05', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'easy',
+    prompt: "\\( x + y = 10 \\)\n\\( x - y = 4 \\)\n\nThe solution to the given system of equations is \\( (x, y) \\). What is the value of \\( y \\)?",
+    choices: ["\\( 3 \\)", "\\( 4 \\)", "\\( 6 \\)", "\\( 7 \\)"], answer: 0,
+    explanation: "Adding the equations gives \\( 2x = 14 \\), so \\( x = 7 \\). Then \\( y = 10 - 7 = 3 \\). Choice D is the value of \\( x \\), not \\( y \\).",
+  },
+  {
+    id: 't2-m2e-06', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Right triangles and the Pythagorean theorem', difficulty: 'easy',
+    prompt: "A ramp leading onto a school stage rises 9 feet vertically over a horizontal distance of 12 feet. What is the length, in feet, of the sloped surface of the ramp?",
+    choices: ["\\( 13 \\)", "\\( 15 \\)", "\\( 21 \\)", "\\( 225 \\)"], answer: 1,
+    explanation: "The ramp is the hypotenuse of a right triangle with legs 9 and 12, so its length is \\( \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15 \\). Choice D is \\( 225 \\), which skips the square root, and choice C adds the legs.",
+  },
+  {
+    id: 't2-m2e-07', type: 'mc', domain: 'Algebra', skill: 'Linear inequalities in one variable', difficulty: 'easy',
+    prompt: "What is the smallest integer \\( x \\) that satisfies the inequality \\( 3x - 4 > 11 \\)?",
+    choices: ["\\( 4 \\)", "\\( 5 \\)", "\\( 6 \\)", "\\( 7 \\)"], answer: 2,
+    explanation: "Add 4 to get \\( 3x > 15 \\), so \\( x > 5 \\). Because 5 itself does not make the inequality true, the smallest integer solution is 6. Choice B is the boundary value, which gives \\( 11 > 11 \\), a false statement.",
+  },
+  {
+    id: 't2-m2e-08', type: 'spr', domain: 'Problem-Solving and Data Analysis', skill: 'Percentages', difficulty: 'easy',
+    prompt: "A farmers market vendor sold 250 jars of preserves in one weekend. Of these, 36% were honey jars. How many honey jars did the vendor sell?",
+    answers: ["90"],
+    explanation: "Honey jars are \\( 0.36 \\times 250 = 90 \\). As a check, 10% of 250 is 25 and 36% is a bit more than a third, which is about 90.",
+  },
+  {
+    id: 't2-m2e-09', type: 'mc', domain: 'Advanced Math', skill: 'Equivalent expressions', difficulty: 'easy',
+    prompt: "Which of the following is equivalent to \\( (x + 3)(x - 2) \\)?",
+    choices: ["\\( x^2 - 6 \\)", "\\( x^2 - x - 6 \\)", "\\( x^2 + 5x - 6 \\)", "\\( x^2 + x - 6 \\)"], answer: 3,
+    explanation: "Expanding gives \\( x^2 - 2x + 3x - 6 = x^2 + x - 6 \\). Choice A leaves out the middle term, and choice B has the wrong sign on \\( x \\) because \\( -2x + 3x = +x \\).",
+  },
+  {
+    id: 't2-m2e-10', type: 'mc', domain: 'Algebra', skill: 'Interpreting linear functions', difficulty: 'medium',
+    prompt: "A student models the height \\( h \\), in centimeters, of a bean plant \\( d \\) days after it was first measured with the equation \\( h = 12 + 1.5d \\). Which statement is the best interpretation of the number 1.5 in this model?",
+    choices: [
+      "The plant grows 1.5 centimeters each day.",
+      "The plant was 1.5 centimeters tall when it was first measured.",
+      "The plant is 12 centimeters tall 1.5 days after it was first measured.",
+      "The plant stops growing 1.5 days after it was first measured.",
+    ], answer: 0,
+    explanation: "In \\( h = 12 + 1.5d \\), the coefficient of \\( d \\) is the rate of change, so the plant gains 1.5 cm per day. The starting height is 12 cm (the constant term), which is why choice B is incorrect.",
+  },
+  {
+    id: 't2-m2e-11', type: 'mc', domain: 'Advanced Math', skill: 'Exponential functions', difficulty: 'medium',
+    prompt: "A patch of duckweed covers 3 square feet of a pond at the start of an experiment, and its area doubles every week. The area \\( A \\), in square feet, \\( w \\) weeks after the start is given by \\( A = 3(2)^w \\). What is the area of the patch 5 weeks after the start?",
+    choices: ["\\( 30 \\)", "\\( 48 \\)", "\\( 96 \\)", "\\( 243 \\)"], answer: 2,
+    explanation: "Substitute \\( w = 5 \\): \\( A = 3(2^5) = 3(32) = 96 \\). Choice D uses \\( 3^5 \\) instead of \\( 3 \\cdot 2^5 \\), and choice B is the area after only 4 weeks.",
+  },
+  {
+    id: 't2-m2e-12', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'medium',
+    prompt: "A school play sold 80 tickets in total. Adult tickets cost $9 each and student tickets cost $5 each, and the ticket sales came to $520. How many student tickets were sold?",
+    choices: ["\\( 30 \\)", "\\( 40 \\)", "\\( 50 \\)", "\\( 60 \\)"], answer: 2,
+    explanation: "Let \\( a \\) be adult tickets and \\( s \\) be student tickets. Then \\( a + s = 80 \\) and \\( 9a + 5s = 520 \\). Substituting \\( a = 80 - s \\) gives \\( 720 - 4s = 520 \\), so \\( s = 50 \\). Choice A is the number of adult tickets.",
+  },
+  {
+    id: 't2-m2e-13', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Probability and conditional probability', difficulty: 'medium',
+    prompt: "A school surveyed 100 students about the sport each one plays. One of the students who plays basketball is chosen at random. What is the probability that the chosen student is in grade 10?",
+    figure: {
+      kind: 'table', title: 'Students by sport and grade',
+      headers: ["", "Soccer", "Basketball", "Track", "Total"],
+      rows: [
+        ["Grade 9", "18", "14", "8", "40"],
+        ["Grade 10", "15", "21", "24", "60"],
+        ["Total", "33", "35", "32", "100"],
+      ],
+    },
+    choices: ["\\( \\frac{21}{100} \\)", "\\( \\frac{7}{20} \\)", "\\( \\frac{2}{5} \\)", "\\( \\frac{3}{5} \\)"], answer: 3,
+    explanation: "Only the 35 basketball players are possible choices, and 21 of them are in grade 10, so the probability is \\( \\frac{21}{35} = \\frac{3}{5} \\). Choice B divides by the 60 grade 10 students, and choice A divides by all 100 students.",
+  },
+  {
+    id: 't2-m2e-14', type: 'spr', domain: 'Advanced Math', skill: 'Quadratic equations', difficulty: 'medium',
+    prompt: "What is the greatest solution to the equation \\( x^2 - 5x - 14 = 0 \\)?",
+    answers: ["7"],
+    explanation: "Factor: \\( x^2 - 5x - 14 = (x - 7)(x + 2) = 0 \\), so \\( x = 7 \\) or \\( x = -2 \\). The greater of these is 7.",
+  },
+  {
+    id: 't2-m2e-15', type: 'spr', domain: 'Geometry and Trigonometry', skill: 'Similar triangles', difficulty: 'medium',
+    prompt: "At the same time of day, a stage actor who is 6 feet tall casts a shadow 4 feet long, and a tree casts a shadow 14 feet long. Assuming the actor and the tree are both vertical, how tall, in feet, is the tree?",
+    answers: ["21"],
+    explanation: "The actor, the tree, and their shadows form similar right triangles, so \\( \\frac{h}{14} = \\frac{6}{4} \\). Then \\( h = 14 \\times 1.5 = 21 \\).",
+  },
+  {
+    id: 't2-m2e-16', type: 'spr', domain: 'Algebra', skill: 'Linear functions', difficulty: 'medium',
+    prompt: "The linear function \\( g \\) satisfies \\( g(2) = 7 \\) and \\( g(6) = 19 \\). What is the value of \\( g(10) \\)?",
+    answers: ["31"],
+    explanation: "The slope is \\( \\frac{19 - 7}{6 - 2} = 3 \\). Going from \\( x = 6 \\) to \\( x = 10 \\) adds \\( 3 \\times 4 = 12 \\) to the output, so \\( g(10) = 19 + 12 = 31 \\).",
+  },
+  {
+    id: 't2-m2e-17', type: 'mc', domain: 'Advanced Math', skill: 'Quadratic equations', difficulty: 'medium',
+    prompt: "The equation \\( x^2 - 6x + 9 = 25 \\) has two solutions. What is the positive solution?",
+    choices: ["\\( 8 \\)", "\\( 6 \\)", "\\( 5 \\)", "\\( 4 \\)"], answer: 0,
+    explanation: "The left side is a perfect square, so \\( (x - 3)^2 = 25 \\). Then \\( x - 3 = 5 \\) or \\( x - 3 = -5 \\), giving \\( x = 8 \\) or \\( x = -2 \\). The positive solution is 8.",
+  },
+  {
+    id: 't2-m2e-18', type: 'mc', domain: 'Problem-Solving and Data Analysis', skill: 'Rates and unit conversion', difficulty: 'medium',
+    prompt: "A taxi travels at an average speed of 36 miles per hour. At this rate, how many miles does the taxi travel in 20 minutes?",
+    choices: ["\\( 1.8 \\)", "\\( 12 \\)", "\\( 16 \\)", "\\( 720 \\)"], answer: 1,
+    explanation: "Twenty minutes is \\( \\frac{1}{3} \\) of an hour, so the distance is \\( 36 \\times \\frac{1}{3} = 12 \\) miles. Choice D multiplies 36 by 20 without converting minutes to hours.",
+  },
+  {
+    id: 't2-m2e-19', type: 'mc', domain: 'Advanced Math', skill: 'Quadratic functions and transformations', difficulty: 'medium',
+    prompt: "In the \\( xy \\)-plane, the graph of \\( y = (x + 2)^2 - 5 \\) is a parabola. What are the coordinates of its vertex?",
+    choices: ["\\( (-2, -5) \\)", "\\( (2, -5) \\)", "\\( (-2, 5) \\)", "\\( (2, 5) \\)"], answer: 0,
+    explanation: "In the form \\( y = (x - h)^2 + k \\) the vertex is \\( (h, k) \\). Rewriting \\( (x + 2) \\) as \\( (x - (-2)) \\) gives \\( h = -2 \\), and \\( k = -5 \\), so the vertex is \\( (-2, -5) \\). Choice B reverses the sign of \\( h \\).",
+  },
+  {
+    id: 't2-m2e-20', type: 'mc', domain: 'Algebra', skill: 'Systems of linear equations', difficulty: 'hard',
+    prompt: "\\( 2x + 3y = 9 \\)\n\\( kx + 6y = 18 \\)\n\nIn the given system of equations, \\( k \\) is a constant. For which value of \\( k \\) does the system have infinitely many solutions?",
+    choices: ["\\( 2 \\)", "\\( 4 \\)", "\\( 6 \\)", "\\( 9 \\)"], answer: 1,
+    explanation: "Multiplying the first equation by 2 gives \\( 4x + 6y = 18 \\). The second equation is identical to this exactly when \\( k = 4 \\), so the two equations describe the same line. With \\( k = 2 \\) the lines would intersect at one point instead.",
+  },
+  {
+    id: 't2-m2e-21', type: 'mc', domain: 'Advanced Math', skill: 'Quadratic equations and the discriminant', difficulty: 'hard',
+    prompt: "The equation \\( x^2 + bx + 36 = 0 \\) has exactly one real solution, where \\( b \\) is a positive constant. What is the value of \\( b \\)?",
+    choices: ["\\( 6 \\)", "\\( 9 \\)", "\\( 10 \\)", "\\( 12 \\)"], answer: 3,
+    explanation: "A quadratic has exactly one real solution when its discriminant is zero: \\( b^2 - 4(1)(36) = 0 \\), so \\( b^2 = 144 \\) and \\( b = \\pm 12 \\). Since \\( b \\) is positive, \\( b = 12 \\). Choice A is \\( \\sqrt{36} \\), which is half of the needed value.",
+  },
+  {
+    id: 't2-m2e-22', type: 'mc', domain: 'Geometry and Trigonometry', skill: 'Circles in the coordinate plane', difficulty: 'hard',
+    prompt: "A circle in the \\( xy \\)-plane is given by the equation \\( x^2 + y^2 - 6x + 4y = 12 \\). What is the radius of the circle?",
+    choices: ["\\( 5 \\)", "\\( 12 \\)", "\\( 25 \\)", "\\( \\sqrt{12} \\)"], answer: 0,
+    explanation: "Complete the square: \\( (x^2 - 6x + 9) + (y^2 + 4y + 4) = 12 + 9 + 4 \\), which gives \\( (x - 3)^2 + (y + 2)^2 = 25 \\). So \\( r^2 = 25 \\) and the radius is 5. Choice C is \\( r^2 \\), not \\( r \\).",
+  },
+] satisfies Question[]
