@@ -2,7 +2,7 @@ import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { Fragment, type ReactNode } from 'react'
 
-function renderInline(text: string, keyBase: string): ReactNode[] {
+function renderInline(text: string, keyBase: string, display = false): ReactNode[] {
   const out: ReactNode[] = []
   const re = /\\\((.+?)\\\)/gs
   let last = 0
@@ -16,7 +16,7 @@ function renderInline(text: string, keyBase: string): ReactNode[] {
   }
   while ((m = re.exec(text))) {
     pushText(text.slice(last, m.index))
-    const html = katex.renderToString(m[1], { throwOnError: false })
+    const html = katex.renderToString(display ? `\\displaystyle ${m[1]}` : m[1], { throwOnError: false })
     out.push(<span key={`${keyBase}-m${i++}`} dangerouslySetInnerHTML={{ __html: html }} />)
     last = m.index + m[0].length
   }
@@ -24,16 +24,19 @@ function renderInline(text: string, keyBase: string): ReactNode[] {
   return out
 }
 
-function renderLines(text: string, keyBase: string): ReactNode[] {
+function renderLines(text: string, keyBase: string, display = false): ReactNode[] {
   return text.split('\n').flatMap((line, i, arr) => {
-    const parts = renderInline(line, `${keyBase}-${i}`)
+    const parts = renderInline(line, `${keyBase}-${i}`, display)
     return i < arr.length - 1 ? [...parts, <br key={`${keyBase}-br${i}`} />] : parts
   })
 }
 
-/** Text with \( math \), \n line breaks, blank-line paragraphs and ______ blanks. */
-export function RichText({ text, inline = false }: { text: string; inline?: boolean }) {
-  if (inline) return <>{renderLines(text, 'i')}</>
+/**
+ * Text with \( math \), \n line breaks, blank-line paragraphs and ______ blanks.
+ * `display` renders math full size (readable fractions in answer choices).
+ */
+export function RichText({ text, inline = false, display = false }: { text: string; inline?: boolean; display?: boolean }) {
+  if (inline) return <>{renderLines(text, 'i', display)}</>
   return (
     <div className="rich">
       {text.split(/\n{2,}/).map((para, i) => (

@@ -99,7 +99,7 @@ export function Results({ entry, test, onHome }: { entry: HistoryEntry; test: Te
                               <ul className="review-choices">
                                 {q.choices.map((c, j) => (
                                   <li key={j} className={`${j === q.answer ? 'is-key' : ''}${a === j && j !== q.answer ? ' is-yours' : ''}`}>
-                                    <span className="bubble">{LETTERS[j]}</span> <RichText inline text={c} />
+                                    <span className="bubble">{LETTERS[j]}</span> <RichText inline display text={c} />
                                     {j === q.answer && <em> Correct answer</em>}
                                     {a === j && j !== q.answer && <em> Your answer</em>}
                                   </li>

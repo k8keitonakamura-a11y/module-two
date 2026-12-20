@@ -45,3 +45,17 @@ describe('storage', () => {
     expect(loadHistory()).toEqual([])
   })
 })
+
+describe('storage failures', () => {
+  it('does not throw when the browser refuses to save', () => {
+    store.setItem = () => { throw new Error('QuotaExceededError') }
+    const s = newSession('fixture', 1)
+    expect(() => saveSession(s)).not.toThrow()
+    expect(saveSession(s)).toBe(false)
+    expect(() => saveResult(computeResults(s, FIXTURE, 2), s)).not.toThrow()
+  })
+
+  it('reports success when saving works', () => {
+    expect(saveSession(newSession('fixture', 1))).toBe(true)
+  })
+})

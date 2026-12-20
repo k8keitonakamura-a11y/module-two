@@ -20,6 +20,13 @@ export function formatTime(ms: number): string {
 }
 
 const LETTERS = ['A', 'B', 'C', 'D']
+
+/** Fixed milestones only, so screen readers are not flooded by the ticking clock. */
+function timeAnnouncement(ms: number): string {
+  if (ms <= 60_000) return '1 minute left in this module'
+  if (ms <= 5 * 60_000) return '5 minutes left in this module'
+  return ''
+}
 const SPR_CHARS = /^-?[0-9./]*$/
 
 function moduleTitle(s: Session): string {
@@ -85,12 +92,13 @@ export function TestScreen({ session, test, update, onExit }: {
     <div className="exam">
       <header className="exam-bar">
         <div className="exam-title">{moduleTitle(session)}</div>
-        <div className={`timer${lowTime ? ' low' : ''}`} aria-live={lowTime ? 'polite' : 'off'}>
+        <div className={`timer${lowTime ? ' low' : ''}`} aria-live="off">
           {hideTimer && !lowTime ? <span className="timer-hidden">Timer hidden</span> : formatTime(session.remainingMs)}
           {!lowTime && (
             <button className="btn quiet tiny" onClick={() => setHideTimer((h) => !h)}>{hideTimer ? 'Show' : 'Hide'}</button>
           )}
         </div>
+        <div role="status" className="visually-hidden">{timeAnnouncement(session.remainingMs)}</div>
         <div className="exam-tools">
           {isMath && <button className="btn quiet" onClick={() => setShowRef(true)}>Reference</button>}
           <button className="btn quiet" onClick={onExit} title="Your answers and time are saved">Save and exit</button>
@@ -155,7 +163,7 @@ export function TestScreen({ session, test, update, onExit }: {
                         }}
                       >
                         <span className="bubble" aria-hidden="true">{LETTERS[i]}</span>
-                        <span className="choice-text"><RichText inline text={c} /></span>
+                        <span className="choice-text"><RichText inline display text={c} /></span>
                       </button>
                       {crossMode && (
                         <button className="strike" onClick={() => toggleCross(q.id, i)} aria-label={crossed ? `Undo cross out ${LETTERS[i]}` : `Cross out ${LETTERS[i]}`}>

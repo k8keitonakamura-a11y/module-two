@@ -19,6 +19,18 @@ describe('RichText', () => {
   })
 })
 
+describe('fraction size', () => {
+  it('shrinks inline fractions by default', () => {
+    const { container } = render(<RichText inline text={'\\( \\frac{21}{100} \\)'} />)
+    expect(container.querySelector('.mfrac .mtight')).not.toBeNull()
+  })
+  it('renders full-size fractions when asked (answer choices)', () => {
+    const { container } = render(<RichText inline display text={'\\( \\frac{21}{100} \\)'} />)
+    expect(container.querySelector('.mfrac')).not.toBeNull()
+    expect(container.querySelector('.mfrac .mtight')).toBeNull()
+  })
+})
+
 describe('FigureView', () => {
   it('draws a table', () => {
     const { container } = render(<FigureView figure={{ kind: 'table', headers: ['x', 'y'], rows: [['1', '2']] }} />)

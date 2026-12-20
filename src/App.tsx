@@ -18,14 +18,15 @@ export default function App() {
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory())
   const [view, setView] = useState<View>({ name: 'home' })
 
+  const [saveFailed, setSaveFailed] = useState(false)
+
   const update = useCallback((fn: (s: Session) => Session) => {
-    setSession((prev) => {
-      if (!prev) return prev
-      const next = fn(prev)
-      if (next.stage !== 'done') saveSession(next)
-      return next
-    })
+    setSession((prev) => (!prev || prev.stage === 'done' ? prev : fn(prev)))
   }, [])
+
+  useEffect(() => {
+    if (session && session.stage !== 'done' && !saveSession(session)) setSaveFailed(true)
+  }, [session])
 
   const test = session ? ALL_TESTS.find((t) => t.id === session.testId) : undefined
 
@@ -49,7 +50,13 @@ export default function App() {
 
   if (view.name === 'test' && session && test && session.stage !== 'done') {
     return (
-      <TestScreen
+      <>
+        {saveFailed && (
+          <p className="save-warning" role="alert">
+            This browser isn't letting the app save, so your progress will be lost if you close or refresh this tab. You can keep testing.
+          </p>
+        )}
+        <TestScreen
         session={session}
         test={test}
         update={update}
@@ -58,6 +65,7 @@ export default function App() {
           setView({ name: 'home' })
         }}
       />
+      </>
     )
   }
 

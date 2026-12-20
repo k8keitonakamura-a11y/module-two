@@ -30,7 +30,7 @@ export function ReferenceSheet({ onClose }: { onClose: () => void }) {
           ))}
         </dl>
         <p className="small">
-          <RichText inline text="A circle has 360 degrees of arc, or \\( 2\\pi \\) radians. The angles in a triangle add up to 180 degrees." />
+          <RichText inline text={'A circle has 360 degrees of arc, or \\( 2\\pi \\) radians. The angles in a triangle add up to 180 degrees.'} />
         </p>
       </div>
     </div>

@@ -17,8 +17,18 @@ function read<T>(key: string): T | null {
   }
 }
 
-export function saveSession(s: Session): void {
-  globalThis.localStorage?.setItem(SESSION_KEY, JSON.stringify(s))
+function write(key: string, value: unknown): boolean {
+  try {
+    globalThis.localStorage?.setItem(key, JSON.stringify(value))
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Returns false when the browser refuses to save (storage full or disabled). */
+export function saveSession(s: Session): boolean {
+  return write(SESSION_KEY, s)
 }
 
 export function loadSession(): Session | null {
@@ -35,7 +45,6 @@ export function loadHistory(): HistoryEntry[] {
   return Array.isArray(h) ? h : []
 }
 
-export function saveResult(results: Results, session: Session): void {
-  const h = [{ results, session }, ...loadHistory()]
-  globalThis.localStorage?.setItem(HISTORY_KEY, JSON.stringify(h))
+export function saveResult(results: Results, session: Session): boolean {
+  return write(HISTORY_KEY, [{ results, session }, ...loadHistory()])
 }
