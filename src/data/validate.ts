@@ -46,6 +46,32 @@ function balanced(s: string): boolean {
   return !open
 }
 
+const WORD = /[A-Za-z0-9']+/g
+const wordList = (t: string) => (t.match(WORD) ?? []).map((w) => w.toLowerCase())
+
+/** Words right next to the blank that every choice also contains, so the student would read them twice. */
+export function wordsRepeatedAtBlank(q: Question): { before: string[]; after: string[] } {
+  const none = { before: [], after: [] }
+  const p = q.passage ?? ''
+  const at = p.indexOf('______')
+  if (q.type !== 'mc' || at < 0) return none
+  const pre = wordList(p.slice(0, at))
+  const post = wordList(p.slice(at + 6))
+  const choices = q.choices.map(wordList)
+  // Longest run of k words that ends the text before the blank and starts every choice (or the mirror image after it).
+  const overlap = (side: string[], fromSide: (k: number) => string[], fromChoice: (c: string[], k: number) => string[]) => {
+    for (let k = Math.min(side.length, ...choices.map((c) => c.length)); k > 0; k--) {
+      const want = fromSide(k).join(' ')
+      if (choices.every((c) => fromChoice(c, k).join(' ') === want)) return fromSide(k)
+    }
+    return []
+  }
+  return {
+    before: overlap(pre, (k) => pre.slice(-k), (c, k) => c.slice(0, k)),
+    after: overlap(post, (k) => post.slice(0, k), (c, k) => c.slice(-k)),
+  }
+}
+
 function checkQuestion(key: ModuleKey, q: Question): string[] {
   const errs: string[] = []
   const at = `${key} ${q.id}`
@@ -61,6 +87,9 @@ function checkQuestion(key: ModuleKey, q: Question): string[] {
     if (new Set(norm).size !== norm.length) errs.push(`${at}: repeated choice`)
     if (norm.some((c) => !c)) errs.push(`${at}: empty choice`)
     if (![0, 1, 2, 3].includes(q.answer)) errs.push(`${at}: answer must be 0-3, got ${q.answer}`)
+    const rep = wordsRepeatedAtBlank(q)
+    if (rep.before.length) errs.push(`${at}: passage has "${rep.before.join(' ')}" before the blank, but every choice already includes it`)
+    if (rep.after.length) errs.push(`${at}: passage has "${rep.after.join(' ')}" after the blank, but every choice already includes it`)
   } else {
     if (section !== 'math') errs.push(`${at}: typed answers only belong in Math`)
     if (q.answers.length === 0) errs.push(`${at}: no accepted answers`)

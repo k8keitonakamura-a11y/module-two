@@ -170,14 +170,14 @@ export default [
   // ---------- Standard English Conventions ----------
   {
     id: 't1-rw1-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "Before leaving for the hike, Maya checked her pack one last time. She had packed three essential items ______ a map, a flashlight, and a water bottle.",
+    passage: "Before leaving for the hike, Maya checked her pack one last time. She had packed three essential ______ a map, a flashlight, and a water bottle.",
     prompt: STD,
     choices: ["items,", "items;", "items:", "items"], answer: 2,
     explanation: "A colon can follow a complete sentence to introduce a list. A comma or semicolon would be incorrect, and with no punctuation the list is not properly introduced."
   },
   {
     id: 't1-rw1-16', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "The harbor district was once the center of the city's shipping industry ______ today it is better known for its restaurants, galleries, and weekend markets.",
+    passage: "The harbor district was once the center of the city's shipping ______ better known for its restaurants, galleries, and weekend markets.",
     prompt: STD,
     choices: ["industry, today it is", "industry, but today it is", "industry today it is", "industry but, today it is"], answer: 1,
     explanation: "Two independent clauses joined by \"but\" need a comma before the conjunction. Choice A is a comma splice, C is a run-on, and D places the comma in the wrong spot."
@@ -191,7 +191,7 @@ export default [
   },
   {
     id: 't1-rw1-18', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'medium',
-    passage: "Renaissance painters usually mixed their own pigments from minerals, plants, and even insects ______ a brilliant blue made from ground lapis lazuli was among the costliest materials in any workshop.",
+    passage: "Renaissance painters usually mixed their own pigments from minerals, plants, and even ______ made from ground lapis lazuli was among the costliest materials in any workshop.",
     prompt: STD,
     choices: ["insects, a brilliant blue", "insects; a brilliant blue", "insects a brilliant blue", "insects, however a brilliant blue"], answer: 1,
     explanation: "Two independent clauses can be joined by a semicolon. Choice A is a comma splice, C is a run-on, and D joins the clauses with only a comma and the adverb \"however,\" which is also a splice."
@@ -210,7 +210,7 @@ export default [
   },
   {
     id: 't1-rw1-20', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
-    passage: "The first edition of the great dictionary, which volunteers helped to compile over seven decades by mailing in millions of handwritten slips from across the country ______ remains a landmark of English lexicography.",
+    passage: "The first edition of the great dictionary, which volunteers helped to compile over seven decades by mailing in millions of handwritten slips from across the ______ remains a landmark of English lexicography.",
     prompt: STD,
     choices: ["country;", "country:", "country,", "country"], answer: 2,
     explanation: "The nonessential clause beginning \"which volunteers helped\" was opened with a comma after \"dictionary,\" so it must close with a matching comma before the verb \"remains.\" Any other mark, or none, leaves the interruption unpaired or separates subject and verb incorrectly."

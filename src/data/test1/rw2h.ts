@@ -179,7 +179,7 @@ export default [
   },
   {
     id: 't1-rw2h-17', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
-    passage: "The commission's members—two economists, a retired general, and a former judge ______ the proposal after only a single day of deliberation.",
+    passage: "The commission's members—two economists, a retired general, and a former ______ the proposal after only a single day of deliberation.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: ["judge, rejected", "judge—rejected", "judge; rejected", "judge: rejected"], answer: 1,
     explanation: "The dash after \"members\" opens an interrupting phrase, so a closing dash is needed to mark where it ends; the commas inside the list make a dash the clearest closing mark. A single comma, semicolon, or colon leaves the opening dash unpaired and separates the subject from its verb."

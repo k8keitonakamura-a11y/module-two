@@ -171,14 +171,14 @@ export default [
   // ---------- Standard English Conventions ----------
   {
     id: 't2-rw1-15', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "Three features distinguish Gothic cathedrals ______ pointed arches, ribbed vaults, and flying buttresses.",
+    passage: "Three features distinguish Gothic ______ pointed arches, ribbed vaults, and flying buttresses.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: ["cathedrals,", "cathedrals;", "cathedrals:", "cathedrals are"], answer: 2,
     explanation: "A colon correctly follows the complete clause and introduces the list of three features. A semicolon needs a complete clause after it, and a comma alone or \"are\" produces an incorrect or ungrammatical sentence."
   },
   {
     id: 't2-rw1-16', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'easy',
-    passage: "The orchid, a plant that grows on tree branches without harming them ______ absorbs moisture directly from the air through its roots.",
+    passage: "The orchid, a plant that grows on tree branches without harming ______ absorbs moisture directly from the air through its roots.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: ["them;", "them,", "them:", "them"], answer: 1,
     explanation: "The phrase \"a plant that grows on tree branches without harming them\" is a nonessential appositive that opened with a comma, so it must close with a comma before the verb. A semicolon or colon would wrongly separate the subject from its verb."
@@ -192,7 +192,7 @@ export default [
   },
   {
     id: 't2-rw1-18', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'medium',
-    passage: "Sociologists Dana Whitfield and Raj Anand interviewed residents of twelve neighborhoods ______ the results appeared in a regional journal the following spring.",
+    passage: "Sociologists Dana Whitfield and Raj Anand interviewed residents of twelve ______ in a regional journal the following spring.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: [
       "neighborhoods; the results appeared",
@@ -211,7 +211,7 @@ export default [
   },
   {
     id: 't2-rw1-20', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
-    passage: "Although the theory was initially dismissed by sociologists, who argued that the survey data were too sparse ______ it has since been supported by three independent studies.",
+    passage: "Although the theory was initially dismissed by sociologists, who argued that the survey data were too ______ has since been supported by three independent studies.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: ["sparse, it", "sparse; it", "sparse: it", "sparse it"], answer: 0,
     explanation: "The sentence opens with the dependent clause \"Although the theory was initially dismissed...,\" which must be followed by a comma before the main clause \"it has since been supported.\" A semicolon or colon cannot join a dependent clause to a main clause, and omitting punctuation creates a run-on."

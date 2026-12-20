@@ -216,7 +216,7 @@ export default [
   },
   {
     id: 't2-rw2h-21', type: 'mc', domain: 'Standard English Conventions', skill: 'Boundaries', difficulty: 'hard',
-    passage: "Though rarely remembered today, the treaty, which was negotiated in secret and signed in the spring of 1291 ______ ended nearly a decade of border disputes between the two kingdoms.",
+    passage: "Though rarely remembered today, the treaty, which was negotiated in secret and signed in the spring of ______ ended nearly a decade of border disputes between the two kingdoms.",
     prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
     choices: ["1291;", "1291,", "1291", "1291:"], answer: 1,
     explanation: "The relative clause beginning with \"which\" is nonessential and was opened by a comma after \"treaty,\" so it must be closed by a comma before the verb \"ended.\" A semicolon or colon would separate the subject from its verb, and omitting the comma leaves the clause unclosed."

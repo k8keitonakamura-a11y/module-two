@@ -118,7 +118,7 @@ export default [
     choices: ["butterfly's", "butterflies's", "butterflys'", "butterflies'"], answer: 3,
     explanation: "Several butterflies means the plural \"butterflies,\" and the possessive of a plural ending in -s takes only an apostrophe: \"butterflies'.\" A is singular possessive, and B and C are not standard forms." },
   { id: 't2-rw2e-21', type: 'mc', domain: SEC, skill: 'Boundaries', difficulty: 'hard',
-    passage: "The first trial showed no effect ______ a second trial, which used a larger sample, found a modest benefit.",
+    passage: "The first trial showed no effect ______, which used a larger sample, found a modest benefit.",
     prompt: CONV,
     choices: [", however, a second trial", "; however, a second trial", "; however a second trial", ", however a second trial"], answer: 1,
     explanation: "Two complete sentences are joined, so a semicolon is needed before the conjunctive adverb \"however,\" which is followed by a comma. A and D join the clauses with only a comma (a splice), and C leaves out the comma after \"however.\"" },

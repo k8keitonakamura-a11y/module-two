@@ -80,6 +80,15 @@ describe('validateModule', () => {
     expect(errs.join('\n')).toMatch(/ub.*delimiter/i)
   })
 
+  it('rejects a passage that repeats words every choice already contains', () => {
+    const before = mc('a', { passage: 'She packed three items ______ a map and a lamp.', choices: ['items,', 'items;', 'items:', 'items'] })
+    const after = mc('b', { passage: 'The tooth was filed ______ the process took years.', choices: ['slowly, the process', 'slowly the process', 'slowly: the process', 'slowly; the process'] })
+    const fine = mc('c', { passage: 'She packed three ______ a map and a lamp.', choices: ['items,', 'items;', 'items:', 'items'] })
+    expect(validateModule('rw1', [before], noCounts).join('\n')).toMatch(/a: .*"items".*before the blank/)
+    expect(validateModule('rw1', [after], noCounts).join('\n')).toMatch(/b: .*"the process".*after the blank/)
+    expect(validateModule('rw1', [fine], noCounts)).toEqual([])
+  })
+
   it('rejects empty explanation', () => {
     const errs = validateModule('rw1', [mc('e', { explanation: '  ' })], noCounts)
     expect(errs.join('\n')).toMatch(/e.*explanation/i)
