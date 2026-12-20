@@ -112,7 +112,7 @@ export function TestScreen({ session, test, update, onExit }: {
           title={moduleTitle(session)}
           onGo={go}
           onSubmit={submit}
-          isLastModule={session.stage === 'm2'}
+          isLastModule={session.stage === 'm2' || (test.kind === 'rw' && session.stage === 'rw2')}
         />
       ) : (
         <main className={`exam-body${isMath && !q.passage ? ' single' : ''}`}>

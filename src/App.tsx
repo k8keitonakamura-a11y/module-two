@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { TESTS } from './data'
-import { FIXTURE } from './data/fixture'
+import { FIXTURE, FIXTURE_RW } from './data/fixture'
 import type { Session } from './engine/session'
 import { computeResults, newSession, resume } from './engine/session'
 import type { HistoryEntry } from './engine/storage'
@@ -9,7 +9,7 @@ import { Home } from './screens/Home'
 import { Results } from './screens/Results'
 import { TestScreen } from './screens/TestScreen'
 
-const ALL_TESTS = import.meta.env.DEV ? [...TESTS, FIXTURE] : TESTS
+const ALL_TESTS = import.meta.env.DEV ? [...TESTS, FIXTURE, FIXTURE_RW] : TESTS
 
 type View = { name: 'home' } | { name: 'test' } | { name: 'results'; entry: HistoryEntry }
 

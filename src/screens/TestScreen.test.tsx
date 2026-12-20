@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { TestScreen } from './TestScreen'
-import { FIXTURE } from '../data/fixture'
+import { FIXTURE, FIXTURE_RW } from '../data/fixture'
 import { newSession } from '../engine/session'
 
 const show = (remainingMs: number) =>
@@ -28,5 +28,19 @@ describe('timer announcements', () => {
 
   it('stays quiet with plenty of time', () => {
     expect(show(20 * 60_000).getByRole('status').textContent).toBe('')
+  })
+})
+
+describe('last module of a Reading and Writing set', () => {
+  it('offers to see results after module 2 of a set', () => {
+    const s = { ...newSession(FIXTURE_RW.id, 0), stage: 'rw2' as const, routes: { rw: 'easy' as const }, index: 3 }
+    const { getByRole } = render(<TestScreen session={s} test={FIXTURE_RW} update={() => {}} onExit={() => {}} />)
+    expect(getByRole('button', { name: 'Submit and see results' })).toBeTruthy()
+  })
+
+  it('still says submit module after module 2 of Reading and Writing in a full test', () => {
+    const s = { ...newSession('fixture', 0), stage: 'rw2' as const, routes: { rw: 'easy' as const }, index: 3 }
+    const { getByRole } = render(<TestScreen session={s} test={FIXTURE} update={() => {}} onExit={() => {}} />)
+    expect(getByRole('button', { name: 'Submit module' })).toBeTruthy()
   })
 })

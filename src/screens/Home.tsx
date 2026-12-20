@@ -1,4 +1,5 @@
 import type { TestData } from '../types'
+import { moduleKeysOf } from '../types'
 import type { Session } from '../engine/session'
 import type { HistoryEntry } from '../engine/storage'
 import { formatTime } from './TestScreen'
@@ -28,7 +29,7 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
         <p className="lede">
           Full-length practice tests in the digital SAT format: two timed Reading and Writing modules, a ten-minute
           break, then two timed Math modules. How you do on each first module decides whether the second one is easier
-          or harder.
+          or harder. For more English practice, the Reading and Writing sets run that section on its own.
         </p>
       </header>
 
@@ -43,29 +44,27 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
         </section>
       )}
 
-      <section aria-labelledby="tests-h">
-        <h2 id="tests-h">Tests</h2>
-        <ul className="test-list">
-          {tests.map((t) => {
-            const best = history.filter((h) => h.results.testId === t.id)[0]
-            return (
-              <li key={t.id}>
-                <div>
-                  <h3>{t.title}</h3>
-                  <p className="small">
-                    {t.modules.rw1.length + t.modules.rw2e.length + t.modules.m1.length + t.modules.m2e.length} questions, about 2 hours 24 minutes with the break.
-                    {best && ` Last score: ${best.results.total.low}–${best.results.total.high}.`}
-                  </p>
-                </div>
-                <button className={`btn${session ? '' : ' primary'}`} onClick={() => onStart(t.id)}>
-                  {best ? 'Take again' : 'Start test'}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-        <p className="small">Have a calculator ready for Math, or open Desmos in another tab. A formula reference is built in.</p>
-      </section>
+      <TestList
+        id="tests-h"
+        heading="Full tests"
+        tests={tests.filter((t) => t.kind === 'full')}
+        length="about 2 hours 24 minutes with the break"
+        session={session}
+        history={history}
+        onStart={onStart}
+        note="Have a calculator ready for Math, or open Desmos in another tab. A formula reference is built in."
+      />
+
+      <TestList
+        id="sets-h"
+        heading="Reading and Writing sets"
+        tests={tests.filter((t) => t.kind === 'rw')}
+        length="about 1 hour 4 minutes"
+        session={session}
+        history={history}
+        onStart={onStart}
+        note="Extra English practice: the Reading and Writing section on its own, then straight to your results."
+      />
 
       <section aria-labelledby="history-h">
         <h2 id="history-h">Past results</h2>
@@ -81,9 +80,9 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
                 <tr key={h.results.finishedAt}>
                   <td>{new Date(h.results.finishedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</td>
                   <td>{titleOf(h.results.testId)}</td>
-                  <td className="num">{h.results.total.low}–{h.results.total.high}</td>
+                  <td className="num">{h.results.math ? `${h.results.total.low}–${h.results.total.high}` : '—'}</td>
                   <td className="num">{h.results.rw.score.low}–{h.results.rw.score.high}</td>
-                  <td className="num">{h.results.math.score.low}–{h.results.math.score.high}</td>
+                  <td className="num">{h.results.math ? `${h.results.math.score.low}–${h.results.math.score.high}` : '—'}</td>
                   <td><button className="btn quiet" onClick={() => onOpenResult(h)}>Review answers</button></td>
                 </tr>
               ))}
@@ -94,5 +93,44 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
 
       <footer className="home-foot small">Unofficial practice. Not affiliated with College Board. Scores are rough estimates.</footer>
     </main>
+  )
+}
+
+function TestList({ id, heading, tests, length, session, history, onStart, note }: {
+  id: string
+  heading: string
+  tests: TestData[]
+  length: string
+  session: Session | null
+  history: HistoryEntry[]
+  onStart: (testId: string) => void
+  note: string
+}) {
+  if (tests.length === 0) return null
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      <ul className="test-list">
+        {tests.map((t) => {
+          const last = history.find((h) => h.results.testId === t.id)
+          const count = moduleKeysOf(t).filter((k) => k.endsWith('1') || k.endsWith('e')).reduce((n, k) => n + t.modules[k].length, 0)
+          return (
+            <li key={t.id}>
+              <div>
+                <h3>{t.title}</h3>
+                <p className="small">
+                  {count} questions, {length}.
+                  {last && ` Last score: ${last.results.total.low}–${last.results.total.high}.`}
+                </p>
+              </div>
+              <button className={`btn${session ? '' : ' primary'}`} onClick={() => onStart(t.id)}>
+                {last ? 'Take again' : t.kind === 'rw' ? 'Start set' : 'Start test'}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="small">{note}</p>
+    </section>
   )
 }

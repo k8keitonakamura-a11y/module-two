@@ -47,20 +47,21 @@ export function Results({ entry, test, onHome }: { entry: HistoryEntry; test: Te
   const modules: [string, ModuleKey][] = [
     ['Reading and Writing, module 1', 'rw1'],
     ['Reading and Writing, module 2', r.rw.route === 'hard' ? 'rw2h' : 'rw2e'],
-    ['Math, module 1', 'm1'],
-    ['Math, module 2', r.math.route === 'hard' ? 'm2h' : 'm2e'],
   ]
+  if (r.math) modules.push(['Math, module 1', 'm1'], ['Math, module 2', r.math.route === 'hard' ? 'm2h' : 'm2e'])
   return (
     <main className="results">
       <button className="btn quiet back" onClick={onHome}>Back to tests</button>
       <header className="results-head">
         <h1>{test.title}</h1>
         <p className="total">{r.total.low}–{r.total.high}</p>
-        <p className="small">Estimated total out of 1600. This is a rough range, not an official score.</p>
+        <p className="small">
+          {r.math ? 'Estimated total out of 1600.' : 'Estimated Reading and Writing score out of 800.'} This is a rough range, not an official score.
+        </p>
       </header>
       <div className="sections">
         <SectionSummary name="Reading and Writing" r={r.rw} />
-        <SectionSummary name="Math" r={r.math} />
+        {r.math && <SectionSummary name="Math" r={r.math} />}
       </div>
 
       <section className="answers" aria-labelledby="answers-h">
