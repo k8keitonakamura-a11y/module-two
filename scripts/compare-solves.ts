@@ -3,15 +3,17 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { TESTS } from '../src/data/index'
-import { MODULE_KEYS } from '../src/types'
+import { moduleKeysOf } from '../src/types'
 import { checkSpr } from '../src/engine/answers'
 
 interface Solve { id: string; answer: string; confidence?: string; issue?: string }
 const dir = process.argv[2]
 let problems = 0
 let checked = 0
-for (const t of TESTS) {
-  for (const k of MODULE_KEYS) {
+// Optional second argument: only tests whose id starts with it (e.g. rwset).
+const only = process.argv[3] ?? ''
+for (const t of TESTS.filter((x) => x.id.startsWith(only))) {
+  for (const k of moduleKeysOf(t)) {
     const file = join(dir, `${t.id}-${k}.solve.json`)
     if (!existsSync(file)) { console.log(`MISSING ${file}`); problems++; continue }
     const solves: Solve[] = JSON.parse(readFileSync(file, 'utf8'))

@@ -50,10 +50,16 @@ export type Question = MCQuestion | SPRQuestion
 export interface TestData {
   id: string
   title: string
+  /** 'full': Reading and Writing, break, Math. 'rw': Reading and Writing only; its Math modules stay empty. */
+  kind: 'full' | 'rw'
   modules: Record<ModuleKey, Question[]>
 }
 
 export const MODULE_KEYS: ModuleKey[] = ['rw1', 'rw2e', 'rw2h', 'm1', 'm2e', 'm2h']
+
+export function moduleKeysOf(t: TestData): ModuleKey[] {
+  return t.kind === 'rw' ? MODULE_KEYS.filter((k) => sectionOf(k) === 'rw') : MODULE_KEYS
+}
 
 export function sectionOf(key: ModuleKey): Section {
   return key.startsWith('rw') ? 'rw' : 'math'

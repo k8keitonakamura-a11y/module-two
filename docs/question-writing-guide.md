@@ -56,3 +56,12 @@ A calculator is allowed. Order roughly by difficulty, mixing domains as the real
 - Figures: `table`, `bar`, `line`, or `scatter` (`points` with numeric `x` and `y` for line/scatter). For geometry use `{ kind: 'svg', svg: '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">...</svg>', alt: '...' }` with plain `<line>`, `<polygon>`, `<circle>`, `<path>`, `<text>` elements, `stroke="currentColor"`, `fill="none"`, labels as `<text>` with `fill="currentColor"` and font-size 14. Keep the question solvable from the text plus labels; add "Note: Figure not drawn to scale." where true. Single-quote the svg string so its double quotes need no escaping (the one exception to double-quoted strings).
 - Hard Math: parameters in systems (no solution / infinitely many), discriminant conditions, vertex form and transformations, exponential models with percent rates, circle equations needing completing the square, trig identities like \\( \\sin x = \\cos(90° - x) \\), multi-step percent change, statistics reasoning.
 - Double-check every arithmetic step. For MC, confirm exactly one choice equals the answer.
+
+## Reading and Writing sets (`src/data/rwset<N>/`)
+
+The sets are extra English-only practice that a student takes after the two full tests, so they must feel new.
+
+- Ids: `s<set>-<module>-<NN>`, e.g. `s3-rw2h-05`. File: `src/data/rwset<N>/<module>.ts`, importing `'../../types'`.
+- **Answer letters:** you are given a 27-letter sequence for your module. Question 1's correct answer is the first letter, and so on. Write each question so the correct choice lands on that letter (rule 9 is replaced by this). The checker rejects repeating cycles.
+- **New topics:** you are given every passage opening already in the bank. Do not reuse any topic, researcher name, place, species, invention or event from it, and stay within your set's topic areas. The bank check flags any passage that shares a 12-word run with another test.
+- Difficulty, domain order, counts and question types are the same as for full tests.

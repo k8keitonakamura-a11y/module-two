@@ -1,7 +1,7 @@
 // Usage: npx tsx scripts/check-module.ts src/data/test1/rw1.ts rw1
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
-import { validateModule } from '../src/data/validate'
+import { answerPatternIssues, validateModule } from '../src/data/validate'
 import { DIFFICULTY_TARGETS } from '../src/data/blueprint'
 import type { ModuleKey, Question } from '../src/types'
 
@@ -9,6 +9,7 @@ const [file, key] = process.argv.slice(2) as [string, ModuleKey]
 const mod = await import(pathToFileURL(resolve(file)).href)
 const qs: Question[] = mod.default
 const errs = validateModule(key, qs)
+if (key.startsWith('rw')) errs.push(...answerPatternIssues(qs).map((e) => `${key}: ${e}`))
 for (const e of errs) console.log(`ERROR ${e}`)
 
 // Warnings: math-looking text outside \( \)

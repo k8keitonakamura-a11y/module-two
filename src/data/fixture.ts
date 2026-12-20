@@ -60,6 +60,7 @@ function math(key: ModuleKey): Question[] {
 export const FIXTURE: TestData = {
   id: 'fixture',
   title: 'Dev fixture (3 questions per module)',
+  kind: 'full',
   modules: {
     rw1: rw('rw1'),
     rw2e: rw('rw2e'),

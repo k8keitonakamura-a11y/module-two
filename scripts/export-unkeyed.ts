@@ -3,12 +3,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { TESTS } from '../src/data/index'
-import { MODULE_KEYS } from '../src/types'
+import { moduleKeysOf } from '../src/types'
 
 const out = process.argv[2]
 mkdirSync(out, { recursive: true })
-for (const t of TESTS) {
-  for (const k of MODULE_KEYS) {
+// Optional second argument: only tests whose id starts with it (e.g. rwset).
+const only = process.argv[3] ?? ''
+for (const t of TESTS.filter((x) => x.id.startsWith(only))) {
+  for (const k of moduleKeysOf(t)) {
     const qs = t.modules[k].map((q) => ({
       id: q.id,
       domain: q.domain,
@@ -23,4 +25,4 @@ for (const t of TESTS) {
     writeFileSync(join(out, `${t.id}-${k}.json`), JSON.stringify(qs, null, 2))
   }
 }
-console.log(`wrote ${TESTS.length * MODULE_KEYS.length} files to ${out}`)
+console.log(`wrote files to ${out}`)

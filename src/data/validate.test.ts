@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { MCQuestion, ModuleKey, Question, SPRQuestion, TestData } from '../types'
-import { validateModule, validateTest } from './validate'
+import { answerPatternIssues, validateBank, validateModule, validateTest } from './validate'
+import { moduleKeysOf } from '../types'
 
 function mc(id: string, over: Partial<MCQuestion> = {}): MCQuestion {
   return {
@@ -32,10 +33,12 @@ function spr(id: string, over: Partial<SPRQuestion> = {}): SPRQuestion {
   }
 }
 
-function testWith(mods: Partial<Record<ModuleKey, Question[]>>): TestData {
+function testWith(mods: Partial<Record<ModuleKey, Question[]>>, over: Partial<TestData> = {}): TestData {
   return {
     id: 't',
     title: 'T',
+    kind: 'full',
+    ...over,
     modules: { rw1: [], rw2e: [], rw2h: [], m1: [], m2e: [], m2h: [], ...mods },
   }
 }
@@ -117,5 +120,71 @@ describe('validateTest', () => {
       noCounts,
     )
     expect(errs.join('\n')).toMatch(/m2h.*more hard/i)
+  })
+})
+
+const seq = (letters: string) => [...letters].map((l, i) => mc(`q${i}`, { answer: 'ABCD'.indexOf(l) as 0 | 1 | 2 | 3 }))
+
+describe('test kinds', () => {
+  it('moduleKeysOf lists the modules each kind uses', () => {
+    expect(moduleKeysOf(testWith({}))).toEqual(['rw1', 'rw2e', 'rw2h', 'm1', 'm2e', 'm2h'])
+    expect(moduleKeysOf(testWith({}, { kind: 'rw' }))).toEqual(['rw1', 'rw2e', 'rw2h'])
+  })
+
+  it('rejects math questions in a Reading and Writing set', () => {
+    const errs = validateTest(testWith({ m1: [spr('x')] }, { kind: 'rw' }), noCounts)
+    expect(errs.join('\n')).toMatch(/m1.*Reading and Writing set/i)
+  })
+
+  it('does not count-check math modules of a Reading and Writing set', () => {
+    const errs = validateTest(testWith({}, { kind: 'rw' }))
+    expect(errs.join('\n')).not.toMatch(/m1|m2e|m2h/)
+  })
+})
+
+describe('answerPatternIssues', () => {
+  it('allows a two-letter block three times, which happens by chance', () => {
+    expect(answerPatternIssues(seq('DCBCBCBADBADCDBADCBDACBDAAC'))).toEqual([])
+  })
+
+  it('passes a balanced shuffled sequence', () => {
+    expect(answerPatternIssues(seq('BDACCADBDBACADCBBADCADBCABD'))).toEqual([])
+  })
+
+  it('flags a letter that is correct too often', () => {
+    expect(answerPatternIssues(seq('AAABACADAAABACADAAABACADAAA')).join('\n')).toMatch(/A is correct 18/)
+  })
+
+  it('flags cycles', () => {
+    expect(answerPatternIssues(seq('DABCABCABCDBADCDBADCBDACBDA')).join('\n')).toMatch(/repeats ABC/)
+    expect(answerPatternIssues(seq('DBCBCBCBCADBADCDBADCBDACBDA')).join('\n')).toMatch(/repeats BC/)
+  })
+})
+
+describe('validateBank', () => {
+  const words = 'the river delta shifted east after the long flood season ended and farmers moved inland'
+  it('flags a question id used in two tests', () => {
+    const a = testWith({ rw1: [mc('same')] }, { id: 'a' })
+    const b = testWith({ rw1: [mc('same', { passage: 'Other.' })] }, { id: 'b' })
+    expect(validateBank([a, b]).join('\n')).toMatch(/same.*a.*b/)
+  })
+
+  it('flags reused passage across tests', () => {
+    const a = testWith({ rw1: [mc('a1', { passage: `Today, ${words}.` })] }, { id: 'a' })
+    const b = testWith({ rw2e: [mc('b1', { passage: `In 1890 The River Delta shifted east, after the long flood season ended and farmers moved inland too.` })] }, { id: 'b' })
+    expect(validateBank([a, b]).join('\n')).toMatch(/a1.*b1/)
+  })
+
+  it('ignores a shared standard lead-in ending in a colon', () => {
+    const lead = 'While researching a topic, a student has taken the following notes:\n• '
+    const a = testWith({ rw1: [mc('a1', { passage: `${lead}The river shifted.` })] }, { id: 'a' })
+    const b = testWith({ rw1: [mc('b1', { passage: `${lead}The bees danced.` })] }, { id: 'b' })
+    expect(validateBank([a, b])).toEqual([])
+  })
+
+  it('passes distinct passages', () => {
+    const a = testWith({ rw1: [mc('a1', { passage: words })] }, { id: 'a' })
+    const b = testWith({ rw1: [mc('b1', { passage: 'A completely different passage about bees and their dances.' })] }, { id: 'b' })
+    expect(validateBank([a, b])).toEqual([])
   })
 })

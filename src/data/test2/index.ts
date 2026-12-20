@@ -9,6 +9,7 @@ import m2h from './m2h'
 const test: TestData = {
   id: 'test2',
   title: 'Practice test 2',
+  kind: 'full',
   modules: { rw1, rw2e, rw2h, m1, m2e, m2h },
 }
 export default test
