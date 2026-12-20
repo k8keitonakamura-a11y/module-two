@@ -1,0 +1,85 @@
+import { useCallback, useEffect, useState } from 'react'
+import { TESTS } from './data'
+import { FIXTURE } from './data/fixture'
+import type { Session } from './engine/session'
+import { computeResults, newSession, resume } from './engine/session'
+import type { HistoryEntry } from './engine/storage'
+import { clearSession, loadHistory, loadSession, saveResult, saveSession } from './engine/storage'
+import { Home } from './screens/Home'
+import { Results } from './screens/Results'
+import { TestScreen } from './screens/TestScreen'
+
+const ALL_TESTS = import.meta.env.DEV ? [...TESTS, FIXTURE] : TESTS
+
+type View = { name: 'home' } | { name: 'test' } | { name: 'results'; entry: HistoryEntry }
+
+export default function App() {
+  const [session, setSession] = useState<Session | null>(() => loadSession())
+  const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory())
+  const [view, setView] = useState<View>({ name: 'home' })
+
+  const update = useCallback((fn: (s: Session) => Session) => {
+    setSession((prev) => {
+      if (!prev) return prev
+      const next = fn(prev)
+      if (next.stage !== 'done') saveSession(next)
+      return next
+    })
+  }, [])
+
+  const test = session ? ALL_TESTS.find((t) => t.id === session.testId) : undefined
+
+  useEffect(() => {
+    if (session?.stage !== 'done' || !test) return
+    const results = computeResults(session, test, Date.now())
+    saveResult(results, session)
+    clearSession()
+    setSession(null)
+    setHistory(loadHistory())
+    setView({ name: 'results', entry: { results, session } })
+  }, [session, test])
+
+  const start = (testId: string) => {
+    if (session && !confirm('You have an unfinished test. Starting a new one discards it. Continue?')) return
+    const s = newSession(testId, Date.now())
+    saveSession(s)
+    setSession(s)
+    setView({ name: 'test' })
+  }
+
+  if (view.name === 'test' && session && test && session.stage !== 'done') {
+    return (
+      <TestScreen
+        session={session}
+        test={test}
+        update={update}
+        onExit={() => {
+          saveSession(session)
+          setView({ name: 'home' })
+        }}
+      />
+    )
+  }
+
+  if (view.name === 'results') {
+    const t = ALL_TESTS.find((x) => x.id === view.entry.results.testId)
+    if (t) return <Results entry={view.entry} test={t} onHome={() => setView({ name: 'home' })} />
+  }
+
+  return (
+    <Home
+      tests={ALL_TESTS}
+      session={session && ALL_TESTS.some((t) => t.id === session.testId) ? session : null}
+      history={history}
+      onStart={start}
+      onResume={() => {
+        if (!session) return
+        const s = resume(session, Date.now())
+        saveSession(s)
+        setSession(s)
+        setView({ name: 'test' })
+      }}
+      onOpenResult={(entry) => setView({ name: 'results', entry })}
+    />
+  )
+}

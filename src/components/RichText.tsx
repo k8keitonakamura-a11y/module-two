@@ -1,0 +1,44 @@
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
+import { Fragment, type ReactNode } from 'react'
+
+function renderInline(text: string, keyBase: string): ReactNode[] {
+  const out: ReactNode[] = []
+  const re = /\\\((.+?)\\\)/gs
+  let last = 0
+  let m: RegExpExecArray | null
+  let i = 0
+  const pushText = (s: string) => {
+    s.split('______').forEach((part, j, arr) => {
+      if (part) out.push(<Fragment key={`${keyBase}-t${i++}`}>{part}</Fragment>)
+      if (j < arr.length - 1) out.push(<span key={`${keyBase}-b${i++}`} className="blank" aria-label="blank" />)
+    })
+  }
+  while ((m = re.exec(text))) {
+    pushText(text.slice(last, m.index))
+    const html = katex.renderToString(m[1], { throwOnError: false })
+    out.push(<span key={`${keyBase}-m${i++}`} dangerouslySetInnerHTML={{ __html: html }} />)
+    last = m.index + m[0].length
+  }
+  pushText(text.slice(last))
+  return out
+}
+
+function renderLines(text: string, keyBase: string): ReactNode[] {
+  return text.split('\n').flatMap((line, i, arr) => {
+    const parts = renderInline(line, `${keyBase}-${i}`)
+    return i < arr.length - 1 ? [...parts, <br key={`${keyBase}-br${i}`} />] : parts
+  })
+}
+
+/** Text with \( math \), \n line breaks, blank-line paragraphs and ______ blanks. */
+export function RichText({ text, inline = false }: { text: string; inline?: boolean }) {
+  if (inline) return <>{renderLines(text, 'i')}</>
+  return (
+    <div className="rich">
+      {text.split(/\n{2,}/).map((para, i) => (
+        <p key={i}>{renderLines(para, `p${i}`)}</p>
+      ))}
+    </div>
+  )
+}
