@@ -34,7 +34,8 @@ export interface Results {
   testId: string
   finishedAt: number
   rw: SectionResult
-  math: SectionResult
+  /** Missing for a Reading and Writing set. */
+  math?: SectionResult
   total: Score
 }
 
@@ -103,7 +104,7 @@ export function finishStage(s: Session, t: TestData, now: number): Session {
     if (s.stage === 'rw1') routes.rw = route
     else routes.math = route
   }
-  const [stage, remainingMs] = NEXT[s.stage]
+  const [stage, remainingMs] = t.kind === 'rw' && s.stage === 'rw2' ? (['done', 0] as const) : NEXT[s.stage]
   return { ...s, routes, stage, remainingMs, index: 0, lastTickAt: now }
 }
 
@@ -128,6 +129,7 @@ function sectionResult(s: Session, t: TestData, section: Section): SectionResult
 
 export function computeResults(s: Session, t: TestData, now: number): Results {
   const rw = sectionResult(s, t, 'rw')
+  if (t.kind === 'rw') return { testId: s.testId, finishedAt: now, rw, total: rw.score }
   const math = sectionResult(s, t, 'math')
   return {
     testId: s.testId,

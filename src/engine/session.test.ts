@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIXTURE } from '../data/fixture'
+import { FIXTURE, FIXTURE_RW } from '../data/fixture'
 import {
   BREAK_MS, MATH_MS, RW_MS, computeResults, finishStage, isExpired, moduleKeyFor, newSession, questionsFor, resume, tick,
 } from './session'
@@ -107,10 +107,42 @@ describe('computeResults', () => {
     expect(r.rw.correct).toBe(1)
     expect(r.rw.total).toBe(6)
     expect(r.rw.byDomain['Craft and Structure']).toEqual({ correct: 1, total: 2 })
-    expect(r.math.route).toBe('hard')
-    expect(r.math.correct).toBe(6)
-    expect(r.math.score.estimate).toBe(800)
+    expect(r.math!.route).toBe('hard')
+    expect(r.math!.correct).toBe(6)
+    expect(r.math!.score.estimate).toBe(800)
     expect(r.total.estimate).toBe(r.rw.score.estimate + 800)
-    expect(r.total.low).toBe(r.rw.score.low + r.math.score.low)
+    expect(r.total.low).toBe(r.rw.score.low + r.math!.score.low)
+  })
+})
+
+describe('Reading and Writing sets', () => {
+  it('rw set ends after module 2', () => {
+    let s = answerAll(newSession(FIXTURE_RW.id, T0), true)
+    s = finishStage(s, FIXTURE_RW, T0)
+    expect(s.stage).toBe('rw2')
+    s = finishStage(s, FIXTURE_RW, T0)
+    expect(s.stage).toBe('done')
+  })
+
+  it('an expired module 2 in a set also ends it', () => {
+    let s = finishStage(newSession(FIXTURE_RW.id, T0), FIXTURE_RW, T0)
+    s = tick(s, T0 + RW_MS + 5)
+    expect(isExpired(s)).toBe(true)
+    expect(finishStage(s, FIXTURE_RW, T0 + RW_MS + 5).stage).toBe('done')
+  })
+
+  it('a full test still goes to the break after rw2', () => {
+    const s = finishStage(finishStage(newSession('fixture', T0), FIXTURE, T0), FIXTURE, T0)
+    expect(s.stage).toBe('break')
+  })
+
+  it('results for a set have no Math and the total is the Reading and Writing score', () => {
+    let s = answerAll(newSession(FIXTURE_RW.id, T0), true)
+    s = finishStage(s, FIXTURE_RW, T0)
+    s = finishStage(answerAll(s, true), FIXTURE_RW, T0)
+    const r = computeResults(s, FIXTURE_RW, T0)
+    expect(r.math).toBeUndefined()
+    expect(r.total).toEqual(r.rw.score)
+    expect(r.rw.total).toBe(6)
   })
 })

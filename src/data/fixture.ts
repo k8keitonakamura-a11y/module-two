@@ -70,3 +70,17 @@ export const FIXTURE: TestData = {
     m2h: math('m2h'),
   },
 }
+
+export const FIXTURE_RW: TestData = {
+  id: 'fixture-rw',
+  title: 'Dev fixture, Reading and Writing set (3 questions per module)',
+  kind: 'rw',
+  modules: {
+    rw1: rw('rw1').map((q) => ({ ...q, id: `rw-${q.id}` })),
+    rw2e: rw('rw2e').map((q) => ({ ...q, id: `rw-${q.id}` })),
+    rw2h: rw('rw2h').map((q) => ({ ...q, id: `rw-${q.id}` })),
+    m1: [],
+    m2e: [],
+    m2h: [],
+  },
+}
