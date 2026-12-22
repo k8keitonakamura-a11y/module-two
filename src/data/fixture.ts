@@ -84,3 +84,17 @@ export const FIXTURE_RW: TestData = {
     m2h: [],
   },
 }
+
+export const FIXTURE_QUICK: TestData = {
+  id: 'fixture-quick',
+  title: 'Dev fixture, quick try (6 questions)',
+  kind: 'quick',
+  modules: {
+    rw1: rw('rw1').map((q) => ({ ...q, id: `quick-${q.id}` })),
+    rw2e: [],
+    rw2h: [],
+    m1: math('m1').map((q) => ({ ...q, id: `quick-${q.id}` })),
+    m2e: [],
+    m2h: [],
+  },
+}

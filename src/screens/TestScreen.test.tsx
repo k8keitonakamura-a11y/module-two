@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { TestScreen } from './TestScreen'
-import { FIXTURE, FIXTURE_RW } from '../data/fixture'
+import { FIXTURE, FIXTURE_QUICK, FIXTURE_RW } from '../data/fixture'
 import { newSession } from '../engine/session'
 
 const show = (remainingMs: number) =>
@@ -42,5 +42,14 @@ describe('last module of a Reading and Writing set', () => {
     const s = { ...newSession('fixture', 0), stage: 'rw2' as const, routes: { rw: 'easy' as const }, index: 3 }
     const { getByRole } = render(<TestScreen session={s} test={FIXTURE} update={() => {}} onExit={() => {}} />)
     expect(getByRole('button', { name: 'Submit module' })).toBeTruthy()
+  })
+})
+
+describe('quick try', () => {
+  it('names the part without a module number and ends after Math', () => {
+    const s = { ...newSession(FIXTURE_QUICK.id, 0, 'quick'), stage: 'm1' as const, index: 3 }
+    const { getByRole, container } = render(<TestScreen session={s} test={FIXTURE_QUICK} update={() => {}} onExit={() => {}} />)
+    expect(getByRole('button', { name: 'Submit and see results' })).toBeTruthy()
+    expect(container.querySelector('.exam-title')!.textContent).toBe('Math')
   })
 })

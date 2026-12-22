@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { FIXTURE, FIXTURE_RW } from '../data/fixture'
+import { FIXTURE, FIXTURE_QUICK, FIXTURE_RW } from '../data/fixture'
 import {
-  BREAK_MS, MATH_MS, RW_MS, computeResults, finishStage, isExpired, moduleKeyFor, newSession, questionsFor, resume, tick,
+  BREAK_MS, MATH_MS, QUICK_MATH_MS, QUICK_RW_MS, RW_MS, computeResults, finishStage, isExpired, moduleKeyFor, newSession, questionsFor, resume, tick,
 } from './session'
 import type { Session } from './session'
 
@@ -144,5 +144,38 @@ describe('Reading and Writing sets', () => {
     expect(r.math).toBeUndefined()
     expect(r.total).toEqual(r.rw.score)
     expect(r.rw.total).toBe(6)
+  })
+})
+
+describe('quick try', () => {
+  const start = () => newSession(FIXTURE_QUICK.id, T0, 'quick')
+
+  it('gives 6 minutes for Reading and Writing, then 8 for Math, then ends', () => {
+    expect(QUICK_RW_MS).toBe(360_000)
+    expect(QUICK_MATH_MS).toBe(480_000)
+    let s = start()
+    expect(s.stage).toBe('rw1')
+    expect(s.remainingMs).toBe(QUICK_RW_MS)
+    s = finishStage(s, FIXTURE_QUICK, T0 + 5)
+    expect(s.stage).toBe('m1')
+    expect(s.remainingMs).toBe(QUICK_MATH_MS)
+    expect(s.index).toBe(0)
+    s = finishStage(s, FIXTURE_QUICK, T0 + 9)
+    expect(s.stage).toBe('done')
+  })
+
+  it('moves on when the time runs out', () => {
+    const s = tick(start(), T0 + QUICK_RW_MS + 5)
+    expect(isExpired(s)).toBe(true)
+    expect(finishStage(s, FIXTURE_QUICK, T0).stage).toBe('m1')
+  })
+
+  it('counts both parts', () => {
+    let s = start()
+    const first = questionsFor(s, FIXTURE_QUICK)[0] as { id: string; answer: number }
+    s = finishStage({ ...s, answers: { [first.id]: first.answer } }, FIXTURE_QUICK, T0)
+    const r = computeResults(finishStage(s, FIXTURE_QUICK, T0), FIXTURE_QUICK, T0)
+    expect([r.rw.correct, r.rw.total]).toEqual([1, 3])
+    expect([r.math!.correct, r.math!.total]).toEqual([0, 3])
   })
 })

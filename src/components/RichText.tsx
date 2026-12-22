@@ -16,9 +16,12 @@ function renderInline(text: string, keyBase: string, display = false): ReactNode
   }
   while ((m = re.exec(text))) {
     pushText(text.slice(last, m.index))
-    const html = katex.renderToString(display ? `\\displaystyle ${m[1]}` : m[1], { throwOnError: false })
+    // Punctuation right after the math joins it; otherwise it can wrap onto a line of its own.
+    const punct = /^[.,;:?!]+/.exec(text.slice(m.index + m[0].length))?.[0] ?? ''
+    const tex = m[1] + (punct && `\\text{${punct}}`)
+    const html = katex.renderToString(display ? `\\displaystyle ${tex}` : tex, { throwOnError: false })
     out.push(<span key={`${keyBase}-m${i++}`} dangerouslySetInnerHTML={{ __html: html }} />)
-    last = m.index + m[0].length
+    last = m.index + m[0].length + punct.length
   }
   pushText(text.slice(last))
   return out

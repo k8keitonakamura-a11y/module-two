@@ -1,6 +1,6 @@
 import type { ModuleKey, Question, TestData } from '../types'
 import { MODULE_KEYS, moduleKeysOf, sectionOf } from '../types'
-import { BLUEPRINT } from './blueprint'
+import { BLUEPRINT, QUICK_LENGTH } from './blueprint'
 
 export interface ValidateOptions {
   /** Check module length, domain counts and typed-answer count against the blueprint. */
@@ -164,14 +164,24 @@ export function answerPatternIssues(qs: Question[]): string[] {
   return errs
 }
 
+function quickCounts(key: ModuleKey, qs: Question[]): string[] {
+  const errs = qs.length === QUICK_LENGTH ? [] : [`${key}: expected ${QUICK_LENGTH} questions, got ${qs.length}`]
+  for (const { domain } of BLUEPRINT[sectionOf(key)].domains) {
+    if (!qs.some((q) => q.domain === domain)) errs.push(`${key}: no ${domain} question`)
+  }
+  return errs
+}
+
 export function validateTest(t: TestData, opts: ValidateOptions = {}): string[] {
   const keys = moduleKeysOf(t)
-  const errs = keys.flatMap((k) => validateModule(k, t.modules[k], opts))
+  const quick = t.kind === 'quick'
+  const errs = keys.flatMap((k) => validateModule(k, t.modules[k], quick ? { checkCounts: false } : opts))
+  if (quick) errs.push(...keys.flatMap((k) => quickCounts(k, t.modules[k])))
   for (const k of keys) {
     if (sectionOf(k) === 'rw') errs.push(...answerPatternIssues(t.modules[k]).map((e) => `${t.id} ${k}: ${e}`))
   }
   for (const k of MODULE_KEYS) {
-    if (!keys.includes(k) && t.modules[k].length > 0) errs.push(`${t.id}: ${k} must be empty in a Reading and Writing set`)
+    if (!keys.includes(k) && t.modules[k].length > 0) errs.push(`${t.id}: ${k} must be empty in ${quick ? 'a quick try' : 'a Reading and Writing set'}`)
   }
   const ids = new Map<string, number>()
   const texts = new Map<string, string>()

@@ -47,17 +47,23 @@ export interface SPRQuestion extends BaseQ {
 
 export type Question = MCQuestion | SPRQuestion
 
+export type TestKind = 'full' | 'rw' | 'quick'
+
 export interface TestData {
   id: string
   title: string
-  /** 'full': Reading and Writing, break, Math. 'rw': Reading and Writing only; its Math modules stay empty. */
-  kind: 'full' | 'rw'
+  /**
+   * 'full': Reading and Writing, break, Math. 'rw': Reading and Writing only; its Math modules stay empty.
+   * 'quick': a short rw1 then a short m1, with no second modules and no score estimate.
+   */
+  kind: TestKind
   modules: Record<ModuleKey, Question[]>
 }
 
 export const MODULE_KEYS: ModuleKey[] = ['rw1', 'rw2e', 'rw2h', 'm1', 'm2e', 'm2h']
 
 export function moduleKeysOf(t: TestData): ModuleKey[] {
+  if (t.kind === 'quick') return ['rw1', 'm1']
   return t.kind === 'rw' ? MODULE_KEYS.filter((k) => sectionOf(k) === 'rw') : MODULE_KEYS
 }
 

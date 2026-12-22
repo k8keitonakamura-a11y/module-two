@@ -1,7 +1,9 @@
-import type { TestData } from '../types'
+import type { TestData, TestKind } from '../types'
 import { moduleKeysOf } from '../types'
-import type { Session } from '../engine/session'
+import type { SectionResult, Session } from '../engine/session'
+import type { Score } from '../engine/scoring'
 import type { HistoryEntry } from '../engine/storage'
+import { rightOf } from './Results'
 import { formatTime } from './TestScreen'
 
 const STAGE_NAMES: Record<Session['stage'], string> = {
@@ -13,6 +15,9 @@ const STAGE_NAMES: Record<Session['stage'], string> = {
   done: 'the end',
 }
 
+const range = (s: Score) => `${s.low}–${s.high}`
+const part = (r: SectionResult, quick: boolean) => (quick ? `${r.correct}/${r.total}` : range(r.score))
+
 export function Home({ tests, session, history, onStart, onResume, onOpenResult }: {
   tests: TestData[]
   session: Session | null
@@ -22,27 +27,42 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
   onOpenResult: (entry: HistoryEntry) => void
 }) {
   const titleOf = (id: string) => tests.find((t) => t.id === id)?.title ?? id
+  const kindOf = (id: string) => tests.find((t) => t.id === id)?.kind
+  // A quick try has no modules to number.
+  const stageName = (s: Session) =>
+    kindOf(s.testId) === 'quick' ? STAGE_NAMES[s.stage].replace(/, module \d$/, '') : STAGE_NAMES[s.stage]
   return (
     <main className="home">
       <header className="home-head">
-        <h1>SAT practice</h1>
+        <h1>Module Two</h1>
         <p className="lede">
-          Full-length practice tests in the digital SAT format: two timed Reading and Writing modules, a ten-minute
-          break, then two timed Math modules. How you do on each first module decides whether the second one is easier
-          or harder. For more English practice, the Reading and Writing sets run that section on its own.
+          Free, timed practice for students taking the digital SAT. Like the real test, how you do on each first module
+          decides whether the second one is easier or harder. Every question comes with an explanation.
         </p>
+        <p className="small">Unofficial. Not affiliated with College Board or endorsed by it. No sign-up.</p>
       </header>
 
       {session && (
         <section className="resume" aria-labelledby="resume-h">
           <h2 id="resume-h">Unfinished test</h2>
           <p>
-            {titleOf(session.testId)}, stopped in {STAGE_NAMES[session.stage]} with {formatTime(session.remainingMs)} left.
+            {titleOf(session.testId)}, stopped in {stageName(session)} with {formatTime(session.remainingMs)} left.
             The clock stays paused until you come back.
           </p>
           <button className="btn primary" onClick={onResume}>Resume test</button>
         </section>
       )}
+
+      <TestList
+        id="quick-h"
+        heading="Try it first"
+        tests={tests.filter((t) => t.kind === 'quick')}
+        length="about 14 minutes"
+        session={session}
+        history={history}
+        onStart={onStart}
+        note="Half Reading and Writing, half Math, with explanations at the end. Have a calculator ready."
+      />
 
       <TestList
         id="tests-h"
@@ -52,7 +72,7 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
         session={session}
         history={history}
         onStart={onStart}
-        note="Have a calculator ready for Math, or open Desmos in another tab. A formula reference is built in."
+        note="Two Reading and Writing modules, a ten-minute break, then two Math modules. Have a calculator ready for Math. A formula reference is built in."
       />
 
       <TestList
@@ -76,25 +96,40 @@ export function Home({ tests, session, history, onStart, onResume, onOpenResult 
               <tr><th scope="col">Date</th><th scope="col">Test</th><th scope="col">Score</th><th scope="col">Reading and Writing</th><th scope="col">Math</th><th /></tr>
             </thead>
             <tbody>
-              {history.map((h) => (
+              {history.map((h) => {
+                const quick = kindOf(h.results.testId) === 'quick'
+                return (
                 <tr key={h.results.finishedAt}>
                   <td>{new Date(h.results.finishedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</td>
                   <td>{titleOf(h.results.testId)}</td>
-                  <td className="num">{h.results.math ? `${h.results.total.low}–${h.results.total.high}` : '—'}</td>
-                  <td className="num">{h.results.rw.score.low}–{h.results.rw.score.high}</td>
-                  <td className="num">{h.results.math ? `${h.results.math.score.low}–${h.results.math.score.high}` : '—'}</td>
+                  <td className="num">{quick ? rightOf(h.results) : h.results.math ? range(h.results.total) : '—'}</td>
+                  <td className="num" data-label="Reading and Writing">{part(h.results.rw, quick)}</td>
+                  <td className="num" data-label="Math">{h.results.math ? part(h.results.math, quick) : '—'}</td>
                   <td><button className="btn quiet" onClick={() => onOpenResult(h)}>Review answers</button></td>
                 </tr>
-              ))}
+                )
+              })}
             </tbody>
           </table>
         )}
       </section>
 
-      <footer className="home-foot small">Unofficial practice. Not affiliated with College Board. Scores are rough estimates.</footer>
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <p>
+          Module Two is free. The questions are original, and they were written and checked with AI, so a few mistakes
+          may remain. Scores are rough estimates, not official ones.
+        </p>
+        <p>
+          Your answers and results stay in this browser and are never sent anywhere. Clearing your browser's data
+          deletes them.
+        </p>
+      </section>
     </main>
   )
 }
+
+const START: Record<TestKind, string> = { full: 'Start test', rw: 'Start set', quick: 'Start quick try' }
 
 function TestList({ id, heading, tests, length, session, history, onStart, note }: {
   id: string
@@ -120,11 +155,11 @@ function TestList({ id, heading, tests, length, session, history, onStart, note 
                 <h3>{t.title}</h3>
                 <p className="small">
                   {count} questions, {length}.
-                  {last && ` Last score: ${last.results.total.low}–${last.results.total.high}.`}
+                  {last && (t.kind === 'quick' ? ` Last time: ${rightOf(last.results)}.` : ` Last score: ${range(last.results.total)}.`)}
                 </p>
               </div>
-              <button className={`btn${session ? '' : ' primary'}`} onClick={() => onStart(t.id)}>
-                {last ? 'Take again' : t.kind === 'rw' ? 'Start set' : 'Start test'}
+              <button className={`btn${session || t.kind !== 'quick' ? '' : ' primary'}`} onClick={() => onStart(t.id)}>
+                {last ? 'Take again' : START[t.kind]}
               </button>
             </li>
           )

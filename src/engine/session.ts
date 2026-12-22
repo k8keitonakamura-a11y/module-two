@@ -1,4 +1,4 @@
-import type { ModuleKey, Question, Section, TestData } from '../types'
+import type { ModuleKey, Question, Section, TestData, TestKind } from '../types'
 import { isCorrect } from './answers'
 import type { Answer } from './answers'
 import { routeFor, scoreSection } from './scoring'
@@ -7,6 +7,8 @@ import type { Route, Score } from './scoring'
 export const RW_MS = 32 * 60_000
 export const MATH_MS = 35 * 60_000
 export const BREAK_MS = 10 * 60_000
+export const QUICK_RW_MS = 6 * 60_000
+export const QUICK_MATH_MS = 8 * 60_000
 
 export type Stage = 'rw1' | 'rw2' | 'break' | 'm1' | 'm2' | 'done'
 
@@ -30,6 +32,7 @@ export interface SectionResult {
   byDomain: Record<string, { correct: number; total: number }>
 }
 
+/** A quick try is too short to score: show its right answers, never `score` or `total`. */
 export interface Results {
   testId: string
   finishedAt: number
@@ -39,7 +42,7 @@ export interface Results {
   total: Score
 }
 
-export function newSession(testId: string, now: number): Session {
+export function newSession(testId: string, now: number, kind: TestKind = 'full'): Session {
   return {
     testId,
     stage: 'rw1',
@@ -48,7 +51,7 @@ export function newSession(testId: string, now: number): Session {
     marked: [],
     crossed: {},
     index: 0,
-    remainingMs: RW_MS,
+    remainingMs: kind === 'quick' ? QUICK_RW_MS : RW_MS,
     lastTickAt: now,
   }
 }
@@ -96,6 +99,17 @@ const NEXT: Record<Stage, [Stage, number]> = {
   done: ['done', 0],
 }
 
+function nextStage(stage: Stage, kind: TestKind): [Stage, number] {
+  if (kind === 'quick') return stage === 'rw1' ? ['m1', QUICK_MATH_MS] : ['done', 0]
+  if (kind === 'rw' && stage === 'rw2') return ['done', 0]
+  return NEXT[stage]
+}
+
+/** True when submitting this stage ends the test. */
+export function isLastStage(stage: Stage, kind: TestKind): boolean {
+  return nextStage(stage, kind)[0] === 'done'
+}
+
 export function finishStage(s: Session, t: TestData, now: number): Session {
   const routes = { ...s.routes }
   if (s.stage === 'rw1' || s.stage === 'm1') {
@@ -104,7 +118,7 @@ export function finishStage(s: Session, t: TestData, now: number): Session {
     if (s.stage === 'rw1') routes.rw = route
     else routes.math = route
   }
-  const [stage, remainingMs] = t.kind === 'rw' && s.stage === 'rw2' ? (['done', 0] as const) : NEXT[s.stage]
+  const [stage, remainingMs] = nextStage(s.stage, t.kind)
   return { ...s, routes, stage, remainingMs, index: 0, lastTickAt: now }
 }
 

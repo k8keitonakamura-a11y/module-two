@@ -209,3 +209,21 @@ describe('validateBank', () => {
     expect(validateBank([a, b])).toEqual([])
   })
 })
+
+describe('quick try', () => {
+  const rwDomains = ['Craft and Structure', 'Information and Ideas', 'Standard English Conventions', 'Expression of Ideas', 'Craft and Structure'] as const
+  const mDomains = ['Algebra', 'Advanced Math', 'Problem-Solving and Data Analysis', 'Geometry and Trigonometry', 'Algebra'] as const
+  const rw1 = rwDomains.map((domain, i) => mc(`r${i}`, { domain }))
+  const m1 = mDomains.map((domain, i) => spr(`m${i}`, { domain }))
+
+  it('accepts five questions of each kind covering every domain', () => {
+    expect(validateTest(testWith({ rw1, m1 }, { kind: 'quick' }))).toEqual([])
+  })
+
+  it('rejects a missing question, a missing domain and a second module', () => {
+    const errs = validateTest(testWith({ rw1: rw1.slice(0, 4), m1: m1.map((q) => ({ ...q, domain: 'Algebra' as const })), rw2e: [mc('x')] }, { kind: 'quick' })).join('\n')
+    expect(errs).toMatch(/rw1: expected 5 questions, got 4/)
+    expect(errs).toMatch(/m1: no Advanced Math question/)
+    expect(errs).toMatch(/rw2e must be empty/)
+  })
+})

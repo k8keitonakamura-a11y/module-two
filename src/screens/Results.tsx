@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { ModuleKey, Question, TestData } from '../types'
 import type { HistoryEntry } from '../engine/storage'
-import type { SectionResult } from '../engine/session'
+import type { Results as TestResults, SectionResult } from '../engine/session'
 import { isCorrect } from '../engine/answers'
 import type { Answer } from '../engine/answers'
 import { RichText } from '../components/RichText'
 import { FigureView } from '../components/FigureView'
+import { reportUrl } from '../report'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -18,14 +19,25 @@ function correctText(q: Question): string {
   return q.type === 'mc' ? LETTERS[q.answer] : q.answers.join(' or ')
 }
 
-function SectionSummary({ name, r }: { name: string; r: SectionResult }) {
+/** "7 of 10 right", for tests too short to score. */
+export function rightOf(r: TestResults): string {
+  return `${r.rw.correct + (r.math?.correct ?? 0)} of ${r.rw.total + (r.math?.total ?? 0)} right`
+}
+
+function SectionSummary({ name, r, quick }: { name: string; r: SectionResult; quick: boolean }) {
   return (
     <section className="sec-sum">
       <h2>{name}</h2>
-      <p className="sec-score">{r.score.low}–{r.score.high}</p>
-      <p className="small">
-        {r.correct} of {r.total} right. You had the {r.route === 'hard' ? 'harder' : 'easier'} second module.
-      </p>
+      {quick ? (
+        <p className="sec-score">{r.correct}/{r.total}</p>
+      ) : (
+        <>
+          <p className="sec-score">{r.score.low}–{r.score.high}</p>
+          <p className="small">
+            {r.correct} of {r.total} right. You had the {r.route === 'hard' ? 'harder' : 'easier'} second module.
+          </p>
+        </>
+      )}
       <dl className="domains">
         {Object.entries(r.byDomain).map(([d, v]) => (
           <div key={d}>
@@ -41,27 +53,49 @@ function SectionSummary({ name, r }: { name: string; r: SectionResult }) {
   )
 }
 
-export function Results({ entry, test, onHome }: { entry: HistoryEntry; test: TestData; onHome: () => void }) {
+export function Results({ entry, test, onHome, notSaved = false }: {
+  entry: HistoryEntry
+  test: TestData
+  onHome: () => void
+  notSaved?: boolean
+}) {
   const [onlyMissed, setOnlyMissed] = useState(true)
   const { results: r, session: s } = entry
-  const modules: [string, ModuleKey][] = [
-    ['Reading and Writing, module 1', 'rw1'],
-    ['Reading and Writing, module 2', r.rw.route === 'hard' ? 'rw2h' : 'rw2e'],
-  ]
-  if (r.math) modules.push(['Math, module 1', 'm1'], ['Math, module 2', r.math.route === 'hard' ? 'm2h' : 'm2e'])
+  const quick = test.kind === 'quick'
+  const modules: [string, ModuleKey][] = quick
+    ? [['Reading and Writing questions', 'rw1'], ['Math questions', 'm1']]
+    : [
+        ['Reading and Writing, module 1', 'rw1'],
+        ['Reading and Writing, module 2', r.rw.route === 'hard' ? 'rw2h' : 'rw2e'],
+      ]
+  if (r.math && !quick) modules.push(['Math, module 1', 'm1'], ['Math, module 2', r.math.route === 'hard' ? 'm2h' : 'm2e'])
   return (
     <main className="results">
       <button className="btn quiet back" onClick={onHome}>Back to tests</button>
+      {notSaved && (
+        <p className="save-warning" role="alert">
+          This result could not be saved in your browser. Look through your answers before you leave this page.
+        </p>
+      )}
       <header className="results-head">
         <h1>{test.title}</h1>
-        <p className="total">{r.total.low}–{r.total.high}</p>
-        <p className="small">
-          {r.math ? 'Estimated total out of 1600.' : 'Estimated Reading and Writing score out of 800.'} This is a rough range, not an official score.
-        </p>
+        {quick ? (
+          <>
+            <p className="total">{rightOf(r)}</p>
+            <p className="small">Ten questions are too few to estimate a score. A full test gives you a rough range.</p>
+          </>
+        ) : (
+          <>
+            <p className="total">{r.total.low}–{r.total.high}</p>
+            <p className="small">
+              {r.math ? 'Estimated total out of 1600.' : 'Estimated Reading and Writing score out of 800.'} This is a rough range, not an official score.
+            </p>
+          </>
+        )}
       </header>
       <div className="sections">
-        <SectionSummary name="Reading and Writing" r={r.rw} />
-        {r.math && <SectionSummary name="Math" r={r.math} />}
+        <SectionSummary name="Reading and Writing" r={r.rw} quick={quick} />
+        {r.math && <SectionSummary name="Math" r={r.math} quick={quick} />}
       </div>
 
       <section className="answers" aria-labelledby="answers-h">
@@ -78,11 +112,12 @@ export function Results({ entry, test, onHome }: { entry: HistoryEntry; test: Te
           return (
             <div key={key} className="answer-mod">
               <h3>{name}</h3>
-              {shown.length === 0 ? <p className="small">You got every question in this module right.</p> : (
+              {shown.length === 0 ? <p className="small">You got every question here right.</p> : (
                 <ol className="answer-list">
                   {shown.map(({ q, i }) => {
                     const a = s.answers[q.id] ?? null
                     const ok = isCorrect(q, a)
+                    const report = reportUrl(q.id)
                     return (
                       <li key={q.id} className={ok ? 'right' : 'wrong'}>
                         <details>
@@ -108,6 +143,11 @@ export function Results({ entry, test, onHome }: { entry: HistoryEntry; test: Te
                               </ul>
                             )}
                             <div className="explain"><RichText text={q.explanation} /></div>
+                            {report && (
+                              <p className="report small">
+                                <a href={report} target="_blank" rel="noopener noreferrer">Report a problem with this question</a>
+                              </p>
+                            )}
                           </div>
                         </details>
                       </li>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import type { Question, TestData } from '../types'
+import type { Question, TestData, TestKind } from '../types'
 import { sectionOf } from '../types'
 import type { Session } from '../engine/session'
-import { finishStage, isExpired, moduleKeyFor, questionsFor, tick } from '../engine/session'
+import { finishStage, isExpired, isLastStage, moduleKeyFor, questionsFor, tick } from '../engine/session'
 import type { Answer } from '../engine/answers'
 import { RichText } from '../components/RichText'
 import { FigureView } from '../components/FigureView'
@@ -29,10 +29,11 @@ function timeAnnouncement(ms: number): string {
 }
 const SPR_CHARS = /^-?[0-9./]*$/
 
-function moduleTitle(s: Session): string {
+function moduleTitle(s: Session, kind: TestKind): string {
   const key = moduleKeyFor(s)
   if (!key) return ''
   const section = sectionOf(key) === 'rw' ? 'Reading and Writing' : 'Math'
+  if (kind === 'quick') return section
   const n = s.stage === 'rw1' || s.stage === 'm1' ? 1 : 2
   return `${section}, module ${n}`
 }
@@ -91,7 +92,7 @@ export function TestScreen({ session, test, update, onExit }: {
   return (
     <div className="exam">
       <header className="exam-bar">
-        <div className="exam-title">{moduleTitle(session)}</div>
+        <div className="exam-title">{moduleTitle(session, test.kind)}</div>
         <div className={`timer${lowTime ? ' low' : ''}`} aria-live="off">
           {hideTimer && !lowTime ? <span className="timer-hidden">Timer hidden</span> : formatTime(session.remainingMs)}
           {!lowTime && (
@@ -109,10 +110,10 @@ export function TestScreen({ session, test, update, onExit }: {
         <ModuleReview
           questions={questions}
           session={session}
-          title={moduleTitle(session)}
+          title={moduleTitle(session, test.kind)}
           onGo={go}
           onSubmit={submit}
-          isLastModule={session.stage === 'm2' || (test.kind === 'rw' && session.stage === 'rw2')}
+          isLastModule={isLastStage(session.stage, test.kind)}
         />
       ) : (
         <main className={`exam-body${isMath && !q.passage ? ' single' : ''}`}>

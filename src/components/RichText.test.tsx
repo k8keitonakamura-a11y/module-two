@@ -19,6 +19,14 @@ describe('RichText', () => {
   })
 })
 
+describe('punctuation after math', () => {
+  it('stays with the formula, so it cannot start a new line', () => {
+    const { container } = render(<RichText inline text={'If \\( x = 5 \\), stop.'} />)
+    expect(container.querySelector('.katex-html')!.textContent!.endsWith(',')).toBe(true)
+    expect(container.lastChild!.textContent).toBe(' stop.')
+  })
+})
+
 describe('fraction size', () => {
   it('shrinks inline fractions by default', () => {
     const { container } = render(<RichText inline text={'\\( \\frac{21}{100} \\)'} />)

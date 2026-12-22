@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import { Results } from './Results'
-import { FIXTURE, FIXTURE_RW } from '../data/fixture'
+import { FIXTURE, FIXTURE_QUICK, FIXTURE_RW } from '../data/fixture'
 import { finished } from './screens-helpers.test-utils'
 
 afterEach(cleanup)
@@ -20,5 +20,17 @@ describe('Results', () => {
     render(<Results entry={finished(FIXTURE, 1)} test={FIXTURE} onHome={() => {}} />)
     expect(screen.getByRole('heading', { name: 'Math' })).toBeTruthy()
     expect(screen.getByText(/out of 1600/)).toBeTruthy()
+  })
+
+  it('a quick try shows how many were right and no score estimate', () => {
+    const { container } = render(<Results entry={finished(FIXTURE_QUICK, 1)} test={FIXTURE_QUICK} onHome={() => {}} />)
+    expect(screen.getByText('0 of 6 right')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Math' })).toBeTruthy()
+    expect(container.textContent).not.toMatch(/\d{3}–\d{3}|out of 1600|out of 800|second module|module 2/)
+  })
+
+  it('warns when the result could not be saved', () => {
+    render(<Results entry={finished(FIXTURE, 1)} test={FIXTURE} onHome={() => {}} notSaved />)
+    expect(screen.getByRole('alert').textContent).toMatch(/could not be saved/)
   })
 })

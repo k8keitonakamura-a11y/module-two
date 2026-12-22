@@ -65,3 +65,7 @@ The sets are extra English-only practice that a student takes after the two full
 - **Answer letters:** you are given a 27-letter sequence for your module. Question 1's correct answer is the first letter, and so on. Write each question so the correct choice lands on that letter (rule 9 is replaced by this). The checker rejects repeating cycles.
 - **New topics:** you are given every passage opening already in the bank. Do not reuse any topic, researcher name, place, species, invention or event from it, and stay within your set's topic areas. The bank check flags any passage that shares a 12-word run with another test.
 - Difficulty, domain order, counts and question types are the same as for full tests.
+
+## Quick tries (`src/data/quick<N>/`)
+
+Five Reading and Writing questions (6 minutes), then five Math questions (8 minutes). Ids: `q<N>-rw1-<NN>` and `q<N>-m1-<NN>`. Each part covers every domain. New topics only, as for the sets. There is no score estimate.

@@ -8,6 +8,7 @@ for (const t of TESTS) {
   const errs = validateTest(t)
   total += errs.length
   for (const e of errs) console.log(`ERROR ${e}`)
+  if (t.kind === 'quick') continue
   for (const k of moduleKeysOf(t)) {
     const qs = t.modules[k]
     const got = { easy: 0, medium: 0, hard: 0 }

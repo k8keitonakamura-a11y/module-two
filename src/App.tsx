@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { TESTS } from './data'
-import { FIXTURE, FIXTURE_RW } from './data/fixture'
+import { FIXTURE, FIXTURE_QUICK, FIXTURE_RW } from './data/fixture'
 import type { Session } from './engine/session'
 import { computeResults, newSession, resume } from './engine/session'
 import type { HistoryEntry } from './engine/storage'
@@ -9,9 +9,9 @@ import { Home } from './screens/Home'
 import { Results } from './screens/Results'
 import { TestScreen } from './screens/TestScreen'
 
-const ALL_TESTS = import.meta.env.DEV ? [...TESTS, FIXTURE, FIXTURE_RW] : TESTS
+const ALL_TESTS = import.meta.env.DEV ? [...TESTS, FIXTURE, FIXTURE_RW, FIXTURE_QUICK] : TESTS
 
-type View = { name: 'home' } | { name: 'test' } | { name: 'results'; entry: HistoryEntry }
+type View = { name: 'home' } | { name: 'test' } | { name: 'results'; entry: HistoryEntry; notSaved?: boolean }
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => loadSession())
@@ -33,16 +33,16 @@ export default function App() {
   useEffect(() => {
     if (session?.stage !== 'done' || !test) return
     const results = computeResults(session, test, Date.now())
-    saveResult(results, session)
+    const saved = saveResult(results, session)
     clearSession()
     setSession(null)
     setHistory(loadHistory())
-    setView({ name: 'results', entry: { results, session } })
+    setView({ name: 'results', entry: { results, session }, notSaved: !saved })
   }, [session, test])
 
   const start = (testId: string) => {
     if (session && !confirm('You have an unfinished test. Starting a new one discards it. Continue?')) return
-    const s = newSession(testId, Date.now())
+    const s = newSession(testId, Date.now(), ALL_TESTS.find((t) => t.id === testId)?.kind)
     saveSession(s)
     setSession(s)
     setView({ name: 'test' })
@@ -71,7 +71,7 @@ export default function App() {
 
   if (view.name === 'results') {
     const t = ALL_TESTS.find((x) => x.id === view.entry.results.testId)
-    if (t) return <Results entry={view.entry} test={t} onHome={() => setView({ name: 'home' })} />
+    if (t) return <Results entry={view.entry} test={t} notSaved={view.notSaved} onHome={() => setView({ name: 'home' })} />
   }
 
   return (

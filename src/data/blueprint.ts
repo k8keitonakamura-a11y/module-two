@@ -29,6 +29,9 @@ export const BLUEPRINT: Record<Section, SectionBlueprint> = {
   },
 }
 
+/** A quick try has this many questions in each part, with every domain covered. */
+export const QUICK_LENGTH = 5
+
 /** Target easy/medium/hard counts per module. */
 export const DIFFICULTY_TARGETS: Record<ModuleKey, Record<Difficulty, number>> = {
   rw1: { easy: 9, medium: 9, hard: 9 },
